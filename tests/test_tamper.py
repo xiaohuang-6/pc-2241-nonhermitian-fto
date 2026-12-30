@@ -123,6 +123,8 @@ def validate_t3(d: dict) -> bool:
         return False
     if not d["cross_checks"]["toric_2x3_theta_flips_all"]:
         return False
+    if len(d.get("case_A_pcr3061_2x3_J0_0p2", [])) < 5 or d["exact_1d_jw_theorem"].get("J0") != 0.0:
+        return False
     return True
 
 

@@ -108,7 +108,7 @@ def main() -> None:
             "fractional_topological_order": True,
             "non_hermitian_spectral_obstruction": True,
             "nonunitary_mtc_obstruction": False,
-            "Q_breaking_2d_stability_status": "1D_dual_slice_proven_2D_ED_window_mixed_2D_open",
+            "Q_breaking_2d_stability_status": "1D_single_line_J0_0_proven_finite_ED_J0_0_and_0p2_TD_2D_open",
             "satisfies_all_PC2241_criteria": False,
         },
         {
@@ -224,7 +224,7 @@ def main() -> None:
             "DYL_bio_vs_right_TQO1_ratio": hp_22["dyl_right_only_TQO1_defect"] / max(hp_22["dyl_biorthogonal_TQO1_defect"], 1e-18),
             "DYL_bio_vs_HdagH_TQO1_ratio": hp_22["TQO1_defect"] / max(hp_22["dyl_biorthogonal_TQO1_defect"], 1e-18),
         },
-        "overall_PC2241_status": "OPEN (partial result delivered: ENO rho_FP + Yang-Lee Frobenius corollary + DYL torus/Krein/TQO-1 reproduction + single-line 1D JW theorem & finite-size 2D toric-code ED + 2512.11084/2007.04329 audits)",
+        "overall_PC2241_status": "OPEN (partial result delivered: ENO rho_FP + Yang-Lee Frobenius corollary + DYL torus/Krein/TQO-1 reproduction + J0=0 single-line 1D JW theorem & finite-size 2D toric-code ED at J0=0/0.2 + 2512.11084/2007.04329 audits)",
     }
 
     out_path = root / "data" / "results_t5.json"

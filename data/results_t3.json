@@ -1,7 +1,10 @@
 {
+  "case_A_J0_0p2_adjacency": "nearest-neighbor star-star + plaquette-plaquette bonds (2*M bonds each; illustrative choice of PCR-3061's bounded-degree adjacency)",
   "case_A_pcr3061_2x2_J0_0p2": [
     {
       "E_top_mean_im": 8.000000000000005,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
       "gap_complex_to_rest": 4.308131845707607,
       "gap_im_to_rest": 4.0000000000000036,
       "h": 0.0,
@@ -9,6 +12,8 @@
     },
     {
       "E_top_mean_im": 7.987059977398127,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
       "gap_complex_to_rest": 4.249544898830597,
       "gap_im_to_rest": 3.961658230452537,
       "h": 0.1,
@@ -16,6 +21,8 @@
     },
     {
       "E_top_mean_im": 7.9481335051325015,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
       "gap_complex_to_rest": 4.100431648883002,
       "gap_im_to_rest": 3.8459793517170526,
       "h": 0.2,
@@ -23,6 +30,8 @@
     },
     {
       "E_top_mean_im": 7.7910027261098715,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
       "gap_complex_to_rest": 3.6464964682590297,
       "gap_im_to_rest": 3.373601396165756,
       "h": 0.4,
@@ -30,6 +39,8 @@
     },
     {
       "E_top_mean_im": 7.527348365906411,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
       "gap_complex_to_rest": 3.038647633224029,
       "gap_im_to_rest": 2.5648722604380474,
       "h": 0.6,
@@ -37,6 +48,8 @@
     },
     {
       "E_top_mean_im": 7.182740064324374,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
       "gap_complex_to_rest": 2.349241188243771,
       "gap_im_to_rest": 1.5386678192228311,
       "h": 0.8,
@@ -44,6 +57,8 @@
     },
     {
       "E_top_mean_im": 6.863108204133502,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
       "gap_complex_to_rest": 1.9826030526886906,
       "gap_im_to_rest": 0.7960176147016575,
       "h": 1.0,
@@ -51,6 +66,8 @@
     },
     {
       "E_top_mean_im": 6.609164241690117,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
       "gap_complex_to_rest": 1.9461985313408139,
       "gap_im_to_rest": 0.46924113774744125,
       "h": 1.2,
@@ -58,10 +75,95 @@
     },
     {
       "E_top_mean_im": 6.038284598058471,
+      "I_P_invariant_disjoint_from_conj": false,
+      "centered_r1_contour_isolates": false,
       "gap_complex_to_rest": 0.0,
       "gap_im_to_rest": -1.237274933197554,
       "h": 1.5,
       "split_complex_4": 4.567495072351943
+    }
+  ],
+  "case_A_pcr3061_2x3_J0_0p2": [
+    {
+      "E_top_mean_im": 12.000000000000004,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
+      "gap_complex_to_rest": 4.308131845707598,
+      "gap_im_to_rest": 3.999999999999977,
+      "h": 0.0,
+      "split_complex_4": 0.0
+    },
+    {
+      "E_top_mean_im": 11.981549820863938,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
+      "gap_complex_to_rest": 4.2810655252034,
+      "gap_im_to_rest": 3.96261499726762,
+      "h": 0.1,
+      "split_complex_4": 0.02822510077862616
+    },
+    {
+      "E_top_mean_im": 11.926153863281016,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
+      "gap_complex_to_rest": 4.198882996399431,
+      "gap_im_to_rest": 3.848476734742336,
+      "h": 0.2,
+      "split_complex_4": 0.11444742745521248
+    },
+    {
+      "E_top_mean_im": 11.704425319210092,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": true,
+      "gap_complex_to_rest": 3.8560181070376642,
+      "gap_im_to_rest": 3.379666431736016,
+      "h": 0.4,
+      "split_complex_4": 0.4688232756599035
+    },
+    {
+      "E_top_mean_im": 11.33923073439827,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
+      "gap_complex_to_rest": 3.1308199253685265,
+      "gap_im_to_rest": 2.5895041785724437,
+      "h": 0.6,
+      "split_complex_4": 1.0610638871688105
+    },
+    {
+      "E_top_mean_im": 10.84857217868175,
+      "I_P_invariant_disjoint_from_conj": true,
+      "centered_r1_contour_isolates": false,
+      "gap_complex_to_rest": 2.2736881768744572,
+      "gap_im_to_rest": 1.530720202382387,
+      "h": 0.8,
+      "split_complex_4": 1.861820308038833
+    },
+    {
+      "E_top_mean_im": 10.184717539577175,
+      "I_P_invariant_disjoint_from_conj": false,
+      "centered_r1_contour_isolates": false,
+      "gap_complex_to_rest": 0.0,
+      "gap_im_to_rest": 0.0,
+      "h": 1.0,
+      "split_complex_4": 3.156325884314402
+    },
+    {
+      "E_top_mean_im": 9.419958639710792,
+      "I_P_invariant_disjoint_from_conj": false,
+      "centered_r1_contour_isolates": false,
+      "gap_complex_to_rest": 0.0,
+      "gap_im_to_rest": -0.6592234553161909,
+      "h": 1.2,
+      "split_complex_4": 4.207550257027002
+    },
+    {
+      "E_top_mean_im": 9.360809416870108,
+      "I_P_invariant_disjoint_from_conj": false,
+      "centered_r1_contour_isolates": false,
+      "gap_complex_to_rest": 0.0,
+      "gap_im_to_rest": -0.6353960294324503,
+      "h": 1.5,
+      "split_complex_4": 4.083564518364284
     }
   ],
   "case_A_pcr3061_Q_breaking": {
@@ -569,6 +671,7 @@
       "h_c": 1.0,
       "k_c": 1.5707963267948966
     },
+    "J0": 0.0,
     "dispersion_identity_verified": true,
     "ed_L8_vs_jw_err_h04": 2.309319441810226e-14,
     "ed_L8_vs_jw_err_h10": 2.995069458463336e-14,
@@ -632,9 +735,9 @@
       }
     ],
     "kw_duality": "-i(i sum_{v in L} A_v + h sum_{e in L} Z_e) = sum_{v in L} A_v - i h sum_{e in L} Z_e <-> H_1D(h) = -sum tau_j^z tau_{j+1}^z - i h sum tau_j^x",
-    "scope": "1D chain result: perturbation V_line = h sum_{e in L} Z_e acts ONLY along a single closed line L of edges (NOT on all edges of the 2D torus, which maps to a 2D TFIM)"
+    "scope": "1D chain result at J_0 = 0 (H_0 = i sum S_j, NOT PCR-3061's J_0 != 0 model!): perturbation V_line = h sum_{e in L} Z_e acts ONLY along a single closed line L of edges (NOT on all edges of the 2D torus, which maps to a 2D TFIM)"
   },
-  "honest_scope_note": "The exact 1D Jordan-Wigner result proves a thermodynamic-limit Q-breaking uniform bulk gap min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1 ONLY when the field V_line = h sum_{e in L} Z_e acts along a single closed line L of edges (leaving off-line stars unperturbed). Turning on h sum_e Z_e on ALL edges maps the B_p=+1 sector of the toric code to a 2D non-Hermitian transverse-field Ising model, for which we do NOT prove a thermodynamic-limit gap here; instead, exact ED on 2x2, 2x3, and 3x3 tori illustrates finite-size Q-breaking stability windows and EP behavior, while the Z_2 toric code remains Hermitian-realizable (ENO pseudo-unitarity ratio rho_FP = 1). Full 2D analytic proof of Q-breaking stability for the 2D all-edge TFIM and mixed (h_x, h_z) complex fields without Q-conservation remains OPEN.",
+  "honest_scope_note": "The exact 1D Jordan-Wigner result is proved at J_0 = 0 (H_0 = i sum S_j, NOT PCR-3061's H_0 = i sum S_j + J_0 sum_{<jk>} S_j S_k with nonzero J_0, where star-star couplings produce next-nearest-neighbor four-fermion interactions tau_{j-1}^z tau_{j+1}^z) and proves a uniform bulk gap min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1 ONLY when the field V_line = h sum_{e in L} Z_e acts along a single closed line L of edges (leaving off-line stars unperturbed). It does NOT remove PCR-3061's Q-conservation limitation for its J_0 != 0 model. Turning on h sum_e Z_e on ALL edges maps the B_p=+1 sector of the toric code to a 2D non-Hermitian transverse-field Ising model (for which we do NOT prove a thermodynamic-limit gap). Finite-size ED on 2x2 and 2x3 tori is reported both at J_0 = 0 and illustratively at J_0 = 0.2 (star-star + plaquette-plaquette adjacency), plus Case B (2x2, 2x3, 3x3) and Case C (2x2), while the Z_2 toric code remains Hermitian-realizable (ENO pseudo-unitarity ratio rho_FP = 1). Full 2D analytic proof of Q-breaking stability for PCR-3061's J_0 != 0 model, the 2D all-edge TFIM, and mixed (h_x, h_z) complex fields without Q-conservation remains OPEN.",
   "pcr3061_trivial_counterexample_I_P": {
     "1": 0.0,
     "2": 0.0,

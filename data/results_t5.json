@@ -48,7 +48,7 @@
     {
       "I_NU": 0.0,
       "I_P_antiunitary_example": 0.0,
-      "Q_breaking_2d_stability_status": "1D_dual_slice_proven_2D_ED_window_mixed_2D_open",
+      "Q_breaking_2d_stability_status": "1D_single_line_J0_0_proven_finite_ED_J0_0_and_0p2_TD_2D_open",
       "Re_S_top_minus_ln_D": -0.6931471805599453,
       "fractional_topological_order": true,
       "gsd_torus": 4,
@@ -180,7 +180,7 @@
     "rho_FP_all_unitary_classes": 1.0,
     "rho_FP_semion_d_minus1_counterexample": 1.0
   },
-  "overall_PC2241_status": "OPEN (partial result delivered: ENO rho_FP + Yang-Lee Frobenius corollary + DYL torus/Krein/TQO-1 reproduction + single-line 1D JW theorem & finite-size 2D toric-code ED + 2512.11084/2007.04329 audits)",
+  "overall_PC2241_status": "OPEN (partial result delivered: ENO rho_FP + Yang-Lee Frobenius corollary + DYL torus/Krein/TQO-1 reproduction + J0=0 single-line 1D JW theorem & finite-size 2D toric-code ED at J0=0/0.2 + 2512.11084/2007.04329 audits)",
   "strong_nonunitary_gapped_candidates": [
     "C7_doubled_yang_lee_DYL"
   ],

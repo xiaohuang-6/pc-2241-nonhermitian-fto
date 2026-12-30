@@ -7,21 +7,27 @@ Computes and verifies:
   1. Exact reproduction of PCR-3061's trivial product counterexample
      H_triv = i sum_j Z_j with Theta = (prod_j X_j) K giving I(P) = 0 (proving
      why I(P) cannot diagnose topological order).
-  2. Exact 1D Jordan-Wigner thermodynamic-limit theorem for a SINGLE-LINE-OF-EDGES
-     Q-breaking perturbation V_line = h sum_{e in L} Z_e along one closed line L
-     of edges of H_0 = i sum S_j (with all stars outside L unperturbed and B_p=+1;
+  2. Exact 1D Jordan-Wigner thermodynamic-limit theorem at J_0 = 0 (NOT PCR-3061's
+     J_0 != 0 model!) for a SINGLE-LINE-OF-EDGES Q-breaking perturbation
+     V_line = h sum_{e in L} Z_e along one closed line L of edges of
+     H_0 = i sum S_j (with all stars outside L unperturbed and B_p=+1;
      acting on ALL edges instead maps the toric code to a 2D TFIM, studied only
      by finite-size 2D ED in item 3 below!):
        -i (H_0|_L + h V_line) = sum_{v in L} A_v - i h sum_{e in L} Z_e
      which is Kramers-Wannier dual to the 1D chain H_1D(h) = -sum tau_j^z tau_{j+1}^z - i h sum tau_j^x
      with exact dispersion eps_k = 2 sqrt(1 - h^2 - 2 i h cos k):
        min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for all 0 <= h < 1, exact 2nd-order EP at h = 1, k = pi/2!
-  3. 2D square-lattice toric code ED (2x2 torus: 8 qubits, 256 dim; 2x3 torus:
+     (Adding real nonzero J_0 sum_{<jk>} S_j S_k couples stars via A_j A_{j+1} = tau_{j-1}^z tau_{j+1}^z,
+     breaking free-fermion integrability; this item does NOT remove PCR-3061's Q-conservation
+     limitation for its J_0 != 0 model.)
+  3. Finite-size 2D square-lattice toric code ED (2x2 torus: 8 qubits, 256 dim; 2x3 torus:
      12 qubits, 4096 dim in conserved B_p=+1 star-sector dim=64; 3x3 torus:
      18 qubits, conserved B_p=+1 star-sector dim=512!):
-       - Case A: PCR-3061's H_0 = i sum S_j + J_0 sum_{<jk>} S_j S_k under
-                 Theta-preserving, Q-breaking transverse field h sum_e s_e Z_e
-                 (tracks centered isolating contour gap, 4-fold splitting, I(P), and EP!).
+       - Case A: H_0 = i sum S_j + J_0 sum_{<jk>} S_j S_k under Theta-preserving,
+                 Q-breaking transverse field h sum_e s_e Z_e at J_0 = 0 (2x2 & 2x3)
+                 and illustratively at nonzero J_0 = 0.2 with star-star + plaquette-plaquette
+                 nearest-neighbor adjacency (2x2 & 2x3; illustrative finite-size ED only,
+                 NOT a TD-limit proof for PCR-3061's J_0 != 0 model!).
        - Case B: Hermitian toric code -sum S_j under purely imaginary Q-breaking
                  field i*gamma sum_e Z_e (even vs odd torus check, cf. 2005.09668!).
        - Case C: Non-normal Q-breaking nilpotent dissipation gamma sum_e sigma_e^+
@@ -440,34 +446,44 @@ def main() -> None:
             })
         case_A[f"{Lx}x{Ly}_J0_0"] = rows_A
 
-    # Also test Case A with J0 = 0.2 on 2x2 (EXACT PCR-3061 H_0 = i sum S_j + J_0 sum_{<jk>} S_j S_k!)
-    case_A_J02 = []
-    for hv in [0.0, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5]:
-        sec_top = []
-        all_ev = []
-        for sx in (1, -1):
-            for sy in (1, -1):
-                # Include constant plaquette-plaquette J0 * (number of plaquette-plaquette edges = 8 on 2x2) + star-plaquette J0*0 (Wait: adjacent checks in toric code are star-plaquette!)
-                # Let adjacency be star-star (8 bonds on 2x2) + plaquette-plaquette (8 bonds, scalar +8*J0 in B_p=+1)
-                Hd = build_dual_ising_sector(2, 2, sx, sy, hv, 1j, 0.2, "pcr3061_theta_pres") + (4j + 0.2 * 8) * np.eye(8)
-                evs = la.eigvals(Hd)
-                evs = evs[np.argsort(-evs.imag)]
-                sec_top.append(evs[0])
-                all_ev.append(evs)
-        all_ev = np.concatenate(all_ev)
-        all_ev = all_ev[np.argsort(-all_ev.imag)]
-        low4 = np.array(sec_top)
-        rem = all_ev[4:]
-        split_4 = max(abs(low4[i] - low4[j]) for i in range(4) for j in range(i + 1, 4))
-        gap_im = float(np.min(low4.imag) - np.max(rem.imag))
-        gap_c = float(min(abs(r - t) for r in rem for t in low4))
-        case_A_J02.append({
-            "h": hv,
-            "E_top_mean_im": float(np.mean(low4.imag)),
-            "split_complex_4": float(split_4),
-            "gap_im_to_rest": gap_im,
-            "gap_complex_to_rest": gap_c,
-        })
+    # Illustrative nonzero J_0 = 0.2 (star-star + plaquette-plaquette nearest-neighbor adjacency, 2*M bonds each)
+    # on 2x2 (dim_sec=8) and 2x3 (dim_sec=32) tori. Note: PCR-3061 allows any fixed bounded-degree local adjacency
+    # with real nonzero J_0; these are finite-size ED illustrations for one such choice, NOT a TD-limit proof.
+    def run_case_A_J02(Lx: int, Ly: int) -> list[dict]:
+        M = Lx * Ly
+        dim_sec = 1 << (M - 1)
+        n_pp_bonds = 2 * M  # 8 on 2x2, 12 on 2x3
+        rows = []
+        for hv in [0.0, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5]:
+            sec_top = []
+            all_ev = []
+            for sx in (1, -1):
+                for sy in (1, -1):
+                    Hd = build_dual_ising_sector(Lx, Ly, sx, sy, hv, 1j, 0.2, "pcr3061_theta_pres") + (1j * M + 0.2 * n_pp_bonds) * np.eye(dim_sec)
+                    evs = la.eigvals(Hd)
+                    evs = evs[np.argsort(-evs.imag)]
+                    sec_top.append(evs[0])
+                    all_ev.append(evs)
+            all_ev = np.concatenate(all_ev)
+            all_ev = all_ev[np.argsort(-all_ev.imag)]
+            low4 = np.array(sec_top)
+            rem = all_ev[4:]
+            split_4 = max(abs(low4[i] - low4[j]) for i in range(4) for j in range(i + 1, 4))
+            gap_im = float(np.min(low4.imag) - np.max(rem.imag))
+            gap_c = float(min(abs(r - t) for r in rem for t in low4))
+            rows.append({
+                "h": hv,
+                "E_top_mean_im": float(np.mean(low4.imag)),
+                "split_complex_4": float(split_4),
+                "gap_im_to_rest": gap_im,
+                "gap_complex_to_rest": gap_c,
+                "centered_r1_contour_isolates": bool(split_4 < 0.5 and gap_c > 1.0),
+                "I_P_invariant_disjoint_from_conj": bool(np.min(low4.imag) > 0.5 and gap_c > 0.5),
+            })
+        return rows
+
+    case_A_J02 = run_case_A_J02(2, 2)
+    case_A_23_J02 = run_case_A_J02(2, 3)
 
     # --- 5. Case B: Hermitian toric code -sum S_j + i*gamma sum_e Z_e (even 2x2, mixed 2x3, odd 3x3!) ---
     # Directly verifies Shackleton & Scheurer (2005.09668) PT-protection vs EP on even/odd tori!
@@ -542,7 +558,8 @@ def main() -> None:
         "title": "Q-breaking local perturbations in non-Hermitian Z_2 toric codes: PCR-3061 triviality check, exact 1D single-line Jordan-Wigner chain theorem, and finite-size 2D ED atlas",
         "pcr3061_trivial_counterexample_I_P": I_triv_vals,
         "exact_1d_jw_theorem": {
-            "scope": "1D chain result: perturbation V_line = h sum_{e in L} Z_e acts ONLY along a single closed line L of edges (NOT on all edges of the 2D torus, which maps to a 2D TFIM)",
+            "scope": "1D chain result at J_0 = 0 (H_0 = i sum S_j, NOT PCR-3061's J_0 != 0 model!): perturbation V_line = h sum_{e in L} Z_e acts ONLY along a single closed line L of edges (NOT on all edges of the 2D torus, which maps to a 2D TFIM)",
+            "J0": 0.0,
             "kw_duality": "-i(i sum_{v in L} A_v + h sum_{e in L} Z_e) = sum_{v in L} A_v - i h sum_{e in L} Z_e <-> H_1D(h) = -sum tau_j^z tau_{j+1}^z - i h sum tau_j^x",
             "dispersion_identity_verified": True,
             "formula": "eps_k = 2 * sqrt(1 - h^2 - 2*i*h*cos(k))",
@@ -559,18 +576,24 @@ def main() -> None:
         },
         "case_A_pcr3061_Q_breaking": case_A,
         "case_A_pcr3061_2x2_J0_0p2": case_A_J02,
+        "case_A_pcr3061_2x3_J0_0p2": case_A_23_J02,
+        "case_A_J0_0p2_adjacency": "nearest-neighbor star-star + plaquette-plaquette bonds (2*M bonds each; illustrative choice of PCR-3061's bounded-degree adjacency)",
         "case_B_herm_tc_plus_imag_Z": case_B,
         "case_C_nonnormal_nilpotent_sigma_plus_2x2": case_C,
         "honest_scope_note": (
-            "The exact 1D Jordan-Wigner result proves a thermodynamic-limit Q-breaking uniform bulk gap "
-            "min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1 ONLY "
+            "The exact 1D Jordan-Wigner result is proved at J_0 = 0 (H_0 = i sum S_j, NOT PCR-3061's "
+            "H_0 = i sum S_j + J_0 sum_{<jk>} S_j S_k with nonzero J_0, where star-star couplings produce "
+            "next-nearest-neighbor four-fermion interactions tau_{j-1}^z tau_{j+1}^z) and proves a uniform bulk "
+            "gap min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1 ONLY "
             "when the field V_line = h sum_{e in L} Z_e acts along a single closed line L of edges (leaving "
-            "off-line stars unperturbed). Turning on h sum_e Z_e on ALL edges maps the B_p=+1 sector of the "
-            "toric code to a 2D non-Hermitian transverse-field Ising model, for which we do NOT prove a "
-            "thermodynamic-limit gap here; instead, exact ED on 2x2, 2x3, and 3x3 tori illustrates finite-size "
-            "Q-breaking stability windows and EP behavior, while the Z_2 toric code remains Hermitian-realizable "
-            "(ENO pseudo-unitarity ratio rho_FP = 1). Full 2D analytic proof of Q-breaking stability for the "
-            "2D all-edge TFIM and mixed (h_x, h_z) complex fields without Q-conservation remains OPEN."
+            "off-line stars unperturbed). It does NOT remove PCR-3061's Q-conservation limitation for its "
+            "J_0 != 0 model. Turning on h sum_e Z_e on ALL edges maps the B_p=+1 sector of the toric code to a "
+            "2D non-Hermitian transverse-field Ising model (for which we do NOT prove a thermodynamic-limit gap). "
+            "Finite-size ED on 2x2 and 2x3 tori is reported both at J_0 = 0 and illustratively at J_0 = 0.2 "
+            "(star-star + plaquette-plaquette adjacency), plus Case B (2x2, 2x3, 3x3) and Case C (2x2), while the "
+            "Z_2 toric code remains Hermitian-realizable (ENO pseudo-unitarity ratio rho_FP = 1). Full 2D analytic "
+            "proof of Q-breaking stability for PCR-3061's J_0 != 0 model, the 2D all-edge TFIM, and mixed "
+            "(h_x, h_z) complex fields without Q-conservation remains OPEN."
         ),
     }
 
@@ -580,7 +603,10 @@ def main() -> None:
     print(f"[T3] OK -> {out_path}")
     print(f"  1D JW EP exponent={ep_exp:.6f}, ED(L=8) err h=0.4: {ed_jw_err_04:.2e}, h=1.0: {ed_jw_err_10:.2e}")
     print(f"  2x2 full vs dual err={dual_vs_full_err:.2e}, Theta err={theta_err_22:.2e}")
-    print(f"  Case A 2x3@h=0.6: split4={case_A['2x3_J0_0'][4]['split_complex_4']:.4e}, gap_c={case_A['2x3_J0_0'][4]['gap_complex_to_rest']:.4f}")
+    print(f"  Case A 2x3 J0=0@h=0.6: split4={case_A['2x3_J0_0'][4]['split_complex_4']:.4e}, gap_c={case_A['2x3_J0_0'][4]['gap_complex_to_rest']:.4f}")
+    print(f"  Case A 2x2 J0=0.2@h=0.4: split4={case_A_J02[3]['split_complex_4']:.4e}, gap_c={case_A_J02[3]['gap_complex_to_rest']:.4f}")
+    print(f"  Case A 2x3 J0=0.2@h=0.4: split4={case_A_23_J02[3]['split_complex_4']:.4e}, gap_c={case_A_23_J02[3]['gap_complex_to_rest']:.4f}")
+    print(f"  Case A 2x3 J0=0.2@h=0.6: split4={case_A_23_J02[4]['split_complex_4']:.4e}, gap_c={case_A_23_J02[4]['gap_complex_to_rest']:.4f}")
     print(f"  Case B 3x3@gamma=0.8: split4={case_B['3x3'][5]['split_complex_4']:.4e}, gap={case_B['3x3'][5]['min_sector_gap_re']:.4f}, max_im={case_B['3x3'][5]['max_im_low4']:.2e}")
     print(f"  Case C 2x2@gamma=0.2: split4={case_C[3]['split_complex_4']:.4e}, gap_c={case_C[3]['gap_complex']:.4f}")
 
