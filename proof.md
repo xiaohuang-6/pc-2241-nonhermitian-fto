@@ -6,20 +6,22 @@ OpenRSI Physics Commons problem **PC-2241** asks whether local interacting two-d
 
 This submission delivers a **partial result** — we explicitly do **not** claim to resolve the full open question, because proving (or disproving) stability of an intrinsically non-unitary 2D topological order such as doubled Yang–Lee ($\mathrm{DYL}$) under generic $Q$-breaking local perturbations in the thermodynamic limit $L \to \infty$ remains **open**.
 
-Instead, this work directly addresses **both** limitations identified in the review of the earlier accepted submission **PCR-3061** (`#3061`, Qingyun Qian, 2026-12-18) and establishes **five verified theorems/computations** plus a **dynamic printed-PDF audit**:
+Instead, this work directly addresses **both** limitations identified in the review of the earlier accepted submission **PCR-3061** (`#3061`, Qingyun Qian, 2026-12-18) and establishes **five verified calculations/benchmarks** plus a **transcribed-literature consistency check**:
 
-1. **Overcoming PCR-3061 Limitation 1 (topological-order-blind invariant $I(P)$):** We replace the antiunitary spectral-cluster index $I(P)=\operatorname{Tr}(P\Theta P\Theta^{-1})$ (which vanishes on the trivial product state $H = i\sum_j Z_j$ with $\Theta = (\prod_j X_j)K$) with **basis-independent modular non-unitarity invariants** $(\mathrm{GSD}(T^2),\, \mathcal{I}_{\mathrm{NU}},\, \rho_{\mathrm{FP}})$ anchored by Verlinde-vacuum uniqueness. These invariants vanish identically on all unitary MTCs (including all fractional quantum Hall orders, toric code, doubled semion, and $\mathrm{DFib}$) and on the trivial product state, yet take sharp non-trivial values on Galois-conjugate non-unitary topological orders ($\mathrm{DYL}$ and doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$).
-2. **Overcoming PCR-3061 Limitation 2 ($Q$-conservation restriction):** We analyze genuine **$Q$-breaking** local perturbations in both the non-Hermitian $\mathbb{Z}_2$ toric code (exact 1D Jordan–Wigner thermodynamic-limit theorem for the rotated dual slice + 2D ED on $2\times 2$, $2\times 3$, and $3\times 3$ tori, including non-normal nilpotent dissipation) and the non-Hermitian $\mathrm{DYL}$ Levin–Wen string-net model ($2\times 2$ and $2\times 3$ simple-hexagon tori under real and imaginary string tension $V = \lambda \sum_e n_{\tau,e}$).
+1. **Overcoming PCR-3061 Limitation 1 (topological-order-blind invariant $I(P)$):** We replace the antiunitary spectral-cluster index $I(P)=\operatorname{Tr}(P\Theta P\Theta^{-1})$ (which vanishes on the trivial product state $H = i\sum_j Z_j$ with $\Theta = (\prod_j X_j)K$) with **basis-independent categorical data** $(\mathrm{GSD}(T^2),\, \rho_{\mathrm{FP}})$, anchored by the Verlinde-vacuum test, where $\rho_{\mathrm{FP}}(\mathcal{C}) = \dim(\mathcal{C})/\operatorname{FPdim}(\mathcal{C})$ is the **pseudo-unitarity ratio of Etingof–Nikshych–Ostrik (`arXiv:math/0203060v11`, Sec. 8.4)**. This ratio equals `1` on all unitary/pseudo-unitary MTCs (including all fractional quantum Hall orders, toric code, doubled semion, $\mathrm{DFib}$, and the unitarizable semion equipped with non-positive spherical structure $d_s=-1$) and on the trivial product state, yet falls strictly below `1` on Galois-conjugate non-pseudo-unitary topological orders ($\mathrm{DYL}$ and doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$). (We also compute the sign diagnostic $\mathcal{I}_{\mathrm{NU}}$, but explicitly **drop** it as an obstruction to unitarizability because it depends on the chosen spherical structure; see Section 1.2.)
+2. **Overcoming PCR-3061 Limitation 2 ($Q$-conservation restriction):** We analyze genuine **$Q$-breaking** local perturbations in both the non-Hermitian $\mathbb{Z}_2$ toric code (an exact **1D single-line-of-edges** Jordan–Wigner thermodynamic-limit theorem for $V_{\mathrm{line}}=h\sum_{e\in\mathcal{L}}Z_e$ on one closed line $\mathcal{L}$, plus finite-size 2D ED on $2\times 2$, $2\times 3$, and $3\times 3$ tori for the **all-edge** 2D TFIM and non-normal nilpotent dissipation) and the non-Hermitian $\mathrm{DYL}$ Levin–Wen string-net model (explicit $2\times 2$ and $2\times 3$ simple-hexagon torus benchmarks reproducing the generalized code property, its loss on Hermitianization, and string-tension stability comparison from `arXiv:1106.3267` Sec. III).
 
 All scripts refuse `-O` / `PYTHONOPTIMIZE=1` with exit code `2`, avoid `assert` for validation, and are cross-checked against an independent zero-dependency ISO C++17 binary (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`).
 
 ---
 
-## Theorem 1 — Exact $\mathbb{Q}(\sqrt{5})$ Galois Duality, Gauge-Invariant Non-Unitarity Bound, Verlinde-Vacuum Uniqueness, and Modular Invariants
+## Theorem 1 — Exact $\mathbb{Q}(\sqrt{5})$ Galois Duality, Yang–Lee $F$-Symbol Frobenius-Norm Corollary, Verlinde-Vacuum Test, and ENO Pseudo-Unitarity Ratio
 
-**Code:** `scripts/prove_theorem_1.py` $\to$ `data/results_t1.json` (SymPy 1.14.0 + 80-dps `python-flint` 0.9.0 Arb + C++17 cross-check `T1_max_err = 1.41e-15`).
+**Code:** `scripts/prove_theorem_1.py` $\to$ `data/results_t1.json` (SymPy 1.14.0 + 80-dps `python-flint` 0.9.0 Arb + C++17 cross-check).
 
-### 1.1 Galois duality and sharp gauge-invariant unitarity obstruction
+### 1.1 Galois duality and Frobenius-norm corollary to Yang (`arXiv:2601.06821v3`, Theorem 2.5)
+
+**Prior work credited:** Optimization of the Yang–Lee $F$-matrix over its one-parameter gauge family is established prior work of **H. Yang** (*Associator Defects in Non-Unitary String-Nets*, `arXiv:2601.06821v3`, Sec. 2.1, Theorem 2.5), who proved that the operator-norm associator defect attains its unique minimum $D_{\mathrm{assoc}}(\mathrm{YL}) = M^2 - 1$ with $M = \phi + \sqrt{\phi}$ at $r = v^2/u = 1$ ($|c|=1$), where the squared singular values of $F^{\tau\tau\tau}_\tau$ are $\mu = M^2$ and $\mu^{-1}$.
 
 Let $\phi = (1+\sqrt{5})/2 = 1.6180339887498948\dots$ and its $\mathbb{Q}(\sqrt{5})$ Galois conjugate $d_\tau = (1-\sqrt{5})/2 = -\phi^{-1} = -0.6180339887498948\dots$, both roots of $d^2 = 1 + d$. Their total chiral squared quantum dimensions are $D_{\mathrm{Fib}}^2 = 1 + \phi^2 = 3.6180339887498948\dots$ and $D_{\mathrm{YL}}^2 = 1 + d_\tau^2 = 1.3819660112501052\dots$, satisfying $D_{\mathrm{Fib}}^2 D_{\mathrm{YL}}^2 = 5$. Both satisfy the full Fibonacci/Yang–Lee pentagon equation (max residuals `1.29e-172` and `5.18e-172`).
 
@@ -27,37 +29,51 @@ For the full one-parameter gauge family of Yang–Lee $F$-matrices (Freedman et 
 $$
 F^{\tau\tau\tau}_\tau(c) = \begin{pmatrix} -\phi & i c \phi^{1/2} \\ i c^{-1} \phi^{1/2} & \phi \end{pmatrix}, \qquad c = \sqrt{r}\,e^{i\theta} \in \mathbb{C}\setminus\{0\},
 $$
-SymPy proves $F^{\tau\tau\tau}_\tau(c)^2 = I_2$ for all $c\neq 0$, complex symmetry and complex orthogonality ($F^T = F$, $F^T F = I_2$) at $c=1$, and the exact $\theta$-independent unitarity defect in terms of $u = r + r^{-1} \ge 2$:
+SymPy checks $F^{\tau\tau\tau}_\tau(c)^2 = I_2$ for all $c\neq 0$, complex symmetry and complex orthogonality ($F^T = F$, $F^T F = I_2$) at $c=1$, and the $\theta$-independent Frobenius-norm unitarity defect in terms of $u = r + r^{-1} \ge 2$:
 $$
 \|F^{\tau\tau\tau}_\tau(c)^\dagger F^{\tau\tau\tau}_\tau(c) - I_2\|_F^2 = \phi^2(u^2 + 2u) + 2\phi^3(u + 2).
 $$
-Because this is strictly increasing for $u \ge 2$, the unique minimum lies on the circle $|c|=1$ ($u=2$), where $8\phi^2 + 8\phi^3 = 8\phi^2(1+\phi) = 8\phi^4$, yielding the sharp gauge-invariant lower bound
+As a **Frobenius-norm corollary** of Yang's optimization, the unique minimum lies on the same circle $|c|=1$ ($u=2$), where $8\phi^2 + 8\phi^3 = 8\phi^2(1+\phi) = 8\phi^4$, giving
 $$
 \inf_{c\in\mathbb{C}\setminus\{0\}} \|F^{\tau\tau\tau}_\tau(c)^\dagger F^{\tau\tau\tau}_\tau(c) - I_2\|_F = 2\sqrt{2}\,\phi^2 = \sqrt{10} + 3\sqrt{2} = 7.4049183472876645\dots > 0.
 $$
-(The earlier mental sign error $u-2$ gave $2\sqrt{2}\phi$; SymPy caught the opposite signs of $F_{11}=-\phi$ and $F_{22}=+\phi$, giving $|m_{01}|^2 = \phi^3(u+2)$ and the true sharp minimum $2\sqrt{2}\phi^2$.)
+This links directly to Yang's Theorem 2.5 operator-norm defect $D_{\mathrm{assoc}}(\mathrm{YL}) = \mu - 1 = 7.352410032042774\dots$ ($\mu = (\phi + \sqrt{\phi})^2$) via the exact identity (verified symbolically in SymPy and to 80-dps Arb, residual `0.0`)
+$$
+\sqrt{(\mu - 1)^2 + (1 - \mu^{-1})^2} = 2\sqrt{2}\,\phi^2.
+$$
+(An earlier mental sign error $u-2$ gave $2\sqrt{2}\phi$; SymPy caught the opposite signs of $F_{11}=-\phi$ and $F_{22}=+\phi$, giving $|m_{01}|^2 = \phi^3(u+2)$ and the true minimum $2\sqrt{2}\phi^2$.)
 
-### 1.2 Verlinde-vacuum uniqueness and basis-independent non-unitarity invariants
+### 1.2 Verlinde-vacuum test, spherical-structure dependence of $\mathcal{I}_{\mathrm{NU}}$, and ENO pseudo-unitarity ratio $\rho_{\mathrm{FP}}$
 
 Given a modular $S$-matrix (satisfying $S^T=S$, $S^\dagger S=I$, $C=S^2$ a permutation, and $(ST)^3 = \xi C$), define the candidate Verlinde fusion tensor for each simple object $b$:
 $$
 N^{(b)\,c}_{xy} = \sum_a \frac{S_{xa} S_{ya} S_{ca}^*}{S_{ba}}.
 $$
-- For **unitary Abelian** MTCs ($D(\mathbb{Z}_2)$, doubled semion, $\mathrm{SU}(3)_1$), every invertible object shifts the group law and yields valid non-negative integer fusion rules, **but** the vacuum row $0$ is the **unique** row with all strictly positive real entries.
-- For **non-unitary non-Abelian** Galois conjugates ($\mathrm{YL}$, $\mathrm{DYL}$, $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$), exhaustive evaluation proves that the fusion unit `0` is the **unique** valid Verlinde vacuum, and it is **never** all-positive — the all-positive Perron–Frobenius row (e.g., $(\tau,\bar\tau)$ in $\mathrm{DYL}$, or $(1,1)$ / $(2,2)$ in doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$) fails the Verlinde test!
+- For **unitary Abelian** MTCs in their positive spherical structure ($D(\mathbb{Z}_2)$, doubled semion, $\mathrm{SU}(3)_1$), every invertible object shifts the group law and yields valid non-negative integer fusion rules, **but** the vacuum row $0$ is the **unique** row with all strictly positive real entries.
+- For **non-pseudo-unitary non-Abelian** Galois conjugates ($\mathrm{YL}$, $\mathrm{DYL}$, $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$), exhaustive evaluation verifies that the fusion unit `0` is the **unique** valid Verlinde vacuum, and it is **never** all-positive — the all-positive Perron–Frobenius row (e.g., $(\tau,\bar\tau)$ in $\mathrm{DYL}$, or $(1,1)$ / $(2,2)$ in doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2,3)}$) fails the Verlinde test.
 
-Anchored to this canonical vacuum row $0$, define:
+**Prior work credited and revision of $\mathcal{I}_{\mathrm{NU}}$:** We define the **pseudo-unitarity ratio** (Etingof–Nikshych–Ostrik [ENO], *On Fusion Categories*, `arXiv:math/0203060v11`, Sec. 8.4):
 $$
-\mathcal{I}_{\mathrm{NU}}(\mathcal{C}) = 1 - \frac{1}{|\mathrm{Irr}(\mathcal{C})|}\sum_{a \in \mathrm{Irr}(\mathcal{C})} \mathrm{sgn}(S_{0,a}), \qquad
-\rho_{\mathrm{FP}}(\mathcal{C}) = \frac{\sum_a d_a^2}{\sum_a \mathrm{FPdim}(a)^2}.
+\rho_{\mathrm{FP}}(\mathcal{C}) = \frac{\dim(\mathcal{C})}{\operatorname{FPdim}(\mathcal{C})} = \frac{\sum_a d_a^2}{\sum_a \mathrm{FPdim}(a)^2},
 $$
-Computed results across 11 MTCs (all verified to satisfy $S^T=S$, $S^\dagger S=I$, $T^\dagger T=I$, $(ST)^3 = \xi C$ to $<10^{-12}$):
+where ENO define a fusion category to be *pseudo-unitary* when $\rho_{\mathrm{FP}}(\mathcal{C}) = 1$ (which holds for every unitary fusion category and fails for Yang–Lee), and prove in Proposition 8.23 that every pseudo-unitary fusion category admits a unique pivotal/spherical structure in which all categorical dimensions are strictly positive ($d_a = \operatorname{FPdim}(a) > 0$). By contrast, the sign quantity
+$$
+\mathcal{I}_{\mathrm{NU}}(\mathcal{C}) = 1 - \frac{1}{|\mathrm{Irr}(\mathcal{C})|}\sum_{a \in \mathrm{Irr}(\mathcal{C})} \mathrm{sgn}(S_{0,a})
+$$
+**depends on the chosen spherical structure and is explicitly dropped as an obstruction to unitarizability**. As pointed out in review (`#14669`), the unitarizable semion modular data equipped with the non-positive spherical structure $d_s = -1$,
+$$
+S = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}, \qquad T = \operatorname{diag}(1, -i),
+$$
+satisfies $S^T=S$, $S^\dagger S=I$, $S^2=I$, and $(ST)^3 = e^{-i\pi/4}I$, yet yields $\mathcal{I}_{\mathrm{NU}} = 1$ even though the underlying braided fusion category is unitarizable and ENO pseudo-unitary ($\rho_{\mathrm{FP}} = (1^2+(-1)^2)/(1^2+1^2) = 1$). Accordingly, $\mathcal{I}_{\mathrm{NU}}$ is retained solely as a spherical-structure-dependent sign diagnostic (nonzero whenever the chosen spherical structure assigns negative $d_a$), while the categorical obstruction is strictly ENO's $\rho_{\mathrm{FP}} < 1$.
 
-| Theory | $\mathrm{GSD}(T^2)$ | $\mathcal{I}_{\mathrm{NU}}$ | $\rho_{\mathrm{FP}}$ | $D^2$ | $c_- \bmod 8$ | Valid Verlinde vacua | All-positive $S$ rows | $\mathrm{Re}[S_{\mathrm{top}}]=-\ln D$ |
+Computed results across 12 modular data sets (all verified to satisfy $S^T=S$, $S^\dagger S=I$, $T^\dagger T=I$, $(ST)^3 = \xi C$ to $<10^{-12}$):
+
+| Theory | $\mathrm{GSD}(T^2)$ | $\mathcal{I}_{\mathrm{NU}}$ *(diag.)* | $\rho_{\mathrm{FP}}$ *(ENO)* | $D^2$ | $c_- \bmod 8$ | Valid Verlinde vacua | All-positive $S$ rows | $\mathrm{Re}[S_{\mathrm{top}}]=-\ln D$ |
 |---|---:|---:|---:|---:|---:|---|---|---:|
 | Trivial $\mathbf{1}$ | 1 | 0 | 1 | 1.000000 | 0 | `['1']` | `['1']` | 0.000000 |
 | Toric code $D(\mathbb{Z}_2)$ | 4 | 0 | 1 | 4.000000 | 0 | `['1','e','m','f']` | `['1']` | -0.693147 |
 | Doubled semion | 4 | 0 | 1 | 4.000000 | 0 | all 4 | `['(1,1)']` | -0.693147 |
+| Semion ($d_s=-1$ spherical) | 2 | **1** | **1** | 2.000000 | -1 | `['1','s']` | `[]` | -0.346574 |
 | $\mathrm{SU}(3)_1$ (bosonic $\nu=1/3$ core) | 3 | 0 | 1 | 3.000000 | 2 | `['1','a','a^2']` | `['1']` | -0.549306 |
 | Chiral $\mathrm{Fib}$ | 2 | 0 | 1 | 3.618034 | 2.8 | `['1']` | `['1']` | -0.642965 |
 | Doubled $\mathrm{DFib}$ | 4 | 0 | 1 | 13.090170 | 0 | `['(1,1)']` | `['(1,1)']` | -1.285931 |
@@ -67,15 +83,17 @@ Computed results across 11 MTCs (all verified to satisfy $S^T=S$, $S^\dagger S=I
 | Doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=2)}$ | 9 | 8/9 | 0.094851 | — | 0 | `['(0,0)']` | `['(1,1)']` | — |
 | Doubled $\mathrm{su}(2)_{5,\mathrm{int}}^{(g=3)}$ | 9 | 8/9 | 0.039229 | — | 0 | `['(0,0)']` | `['(2,2)']` | — |
 
-On a boundary cut crossing $n \in \{2,\dots,6\}$ string-net legs (generalizing `arXiv:2108.05730v3` Eq. (20)), the exact biorthogonal entropy scales linearly in $n$ with intercept $\mathrm{Re}[S_{\mathrm{top}}] = -\ln D_{\mathrm{YL}}^2 = -0.323507131157$ (shifted by $+2\ln\phi = +0.962423650119$ relative to $\mathrm{DFib}$'s $-1.285930781277$) and an exact imaginary slope $-\pi d_\tau^2 / D_{\mathrm{YL}}^2 = -0.868314853691$ (intercept $-1.78\times 10^{-15}$). Note that fermionic Laughlin $\nu=1/3$ extends the rank-3 modular core $\mathrm{SU}(3)_1$ (here $T=\mathrm{diag}(1,\omega_3,\omega_3)$, $(ST)^3 = iC$) by the transparent fermion $\{1,\psi\}$; in both cases all quantum dimensions equal $+1$ so $\mathcal{I}_{\mathrm{NU}}=0$ and $\rho_{\mathrm{FP}}=1$.
+On a boundary cut crossing $n \in \{2,\dots,6\}$ string-net legs (generalizing `arXiv:2108.05730v3` Eq. (20)), the exact biorthogonal entropy scales linearly in $n$ with intercept $\mathrm{Re}[S_{\mathrm{top}}] = -\ln D_{\mathrm{YL}}^2 = -0.323507131157$ (shifted by $+2\ln\phi = +0.962423650119$ relative to $\mathrm{DFib}$'s $-1.285930781277$) and an exact imaginary slope $-\pi d_\tau^2 / D_{\mathrm{YL}}^2 = -0.868314853691$ (intercept $-1.78\times 10^{-15}$). Note that fermionic Laughlin $\nu=1/3$ extends the rank-3 modular core $\mathrm{SU}(3)_1$ (here $T=\mathrm{diag}(1,\omega_3,\omega_3)$, $(ST)^3 = iC$) by the transparent fermion $\{1,\psi\}$; in both cases all quantum dimensions equal $+1$ so $\rho_{\mathrm{FP}}=1$ (and $\mathcal{I}_{\mathrm{NU}}=0$ in the standard positive spherical structure).
 
 By Freedman–Gukelberger–Hastings–Trebst–Troyer–Wang (`arXiv:1106.3267`, Theorem IV.5), no local change of basis transforms the $\mathrm{DYL}$ ground-state manifold into the ground-state manifold of any Hermitian Hamiltonian satisfying Lieb–Robinson bounds (including all gapped local/quasi-local Hermitian Hamiltonians).
 
 ---
 
-## Theorem 2 — Exact Non-Hermitian $\mathrm{DYL}$ Levin–Wen Torus Realizations, Krein Metric, Code-Property Separation, and $Q$-Breaking String Tension
+## Theorem 2 — Independent Finite-Torus Reproduction of $\mathrm{DYL}$ Levin–Wen Code Property, Hermitianization Loss, Krein Metric, and $Q$-Breaking String Tension
 
-**Code:** `scripts/prove_theorem_2.py` $\to$ `data/results_t2.json` (80-dps Arb + dense/sparse ED + C++17 cross-check `T2_max_err = 3.91e-13`).
+**Code:** `scripts/prove_theorem_2.py` $\to$ `data/results_t2.json` (80-dps Arb + dense/sparse ED + C++17 cross-check).
+
+**Prior work credited:** The generalized (biorthogonal) topological code property of the non-Hermitian $\mathrm{DYL}$ string-net model, its loss upon Hermitianization ($H^\dagger H$, $H_p^\dagger H_p$, and the projector parent $H_{\mathrm{herm}} = J_p \sum_p P_p$), and the string-tension stability comparison between $\mathrm{DFib}$, $\mathrm{DYL}$, and Hermitianized $\mathrm{DYL}$ are **established prior results** of Freedman–Gukelberger–Hastings–Trebst–Troyer–Wang (`arXiv:1106.3267`, Sec. III). Below we present an independent explicit lattice verification and finite-torus benchmark (adding 80-dps Arb checks across all 175 columns of the $2\times 2$ torus, the explicit diagonal Krein metric $\eta_3 = (-1)^{n_{3\tau}/2}$, and $2\times 2$ vs $2\times 3$ real/imaginary string-tension numbers).
 
 We construct the exact trivalent honeycomb torus Levin–Wen Hamiltonian $H_0 = -\sum_p B_p$ on the minimal simple-hexagon $2\times 2$ torus ($N_p=4$, 8 vertices, 12 edges, $\dim \mathcal{H}_{\mathrm{SN}}=175$, zero inner/outer edge overlap; note the smaller $1\times 2$ torus has self-overlapping hexagon legs `inner[5] == outer[1]`) and the $2\times 3$ torus ($N_p=6$, 12 vertices, 18 edges, $\dim \mathcal{H}_{\mathrm{SN}}=2250$, `nnz(H_0) = 81786`).
 
@@ -102,13 +120,21 @@ We construct the exact trivalent honeycomb torus Levin–Wen Hamiltonian $H_0 = 
 **Code:** `scripts/prove_theorem_3.py` $\to$ `data/results_t3.json` (SymPy + 80-dps Arb + 2D ED + C++17 cross-check `T3_max_err = 1.81e-10`).
 
 1. **PCR-3061 limitation check:** Direct calculation confirms $I(P) = \operatorname{Tr}(P\Theta P\Theta^{-1}) = 0.0$ for $H_{\mathrm{triv}} = i\sum_{j=1}^{n_q} Z_j$ with $\Theta = (\prod_j X_j) K$ at $n_q = 1, 2, 4$ ($\mathrm{GSD}=1$).
-2. **Exact 1D Jordan–Wigner thermodynamic-limit theorem (zero $Q$-conservation):** Rotating PCR-3061's $H_0 = i\sum_j S_j$ with a real $Q$-breaking transverse field $h\sum_e Z_e$ yields $-i(H_0 + hV) = \sum_j S_j - i h\sum_e Z_e$. On the 1D dual chain slice $H_{1\mathrm{D}}(h) = -\sum_j \sigma_j^z\sigma_{j+1}^z - ih\sum_j \sigma_j^x$, SymPy proves the exact Bogoliubov dispersion $\epsilon_k = 2\sqrt{1 - h^2 - 2ih\cos k}$, whose real part satisfies $\min_k \mathrm{Re}\,\epsilon_k = 2\sqrt{1-h^2} > 0$ uniformly in $L$ for all $0 \le h < 1$ (attained at $k=\pi/2$), with an exact 2nd-order exceptional point at $(h_c, k_c) = (1, \pi/2)$ (scaling exponent `0.500000`, $L=8$ ED agreement `2.31e-14` at $h=0.4$ and `3.00e-14` at $h=1.0$). Thus, in the dual 1D slice, a **centered** isolating contour stays gapped without $Q$-conservation up to $h_c=1$.
+2. **Exact 1D single-line-of-edges Jordan–Wigner thermodynamic-limit theorem (zero $Q$-conservation):** Consider PCR-3061's $H_0 = i\sum_j S_j$ perturbed by a real $Q$-breaking field $V_{\mathrm{line}} = h\sum_{e\in\mathcal{L}} Z_e$ acting **only along a single closed horizontal line $\mathcal{L}$ of edges** (leaving all off-line stars $A_v$, $v\notin\mathcal{L}$, and all plaquettes $B_p$ unperturbed; contrast with turning on $h\sum_e Z_e$ on **all** edges, which maps the $B_p=+1$ sector of the toric code to a **2D** non-Hermitian transverse-field Ising model, treated only by finite-size 2D ED in item 3 below). In the fixed $B_p=+1$, $A_{v\notin\mathcal{L}}=+1$ sector, dropping the constant off-line terms leaves
+   $$
+   -i(H_0|_{\mathcal{L}} + hV_{\mathrm{line}}) = \sum_{v\in\mathcal{L}} A_v - ih\sum_{e\in\mathcal{L}} Z_e.
+   $$
+   Writing $A_{v_j} = \sigma_j^x$ and $Z_{e_j} = s_{x,j}\sigma_j^z\sigma_{j+1}^z$ (with boundary twist fixed by $W_x^Z = \prod_{e\in\mathcal{L}} Z_e = s_x = \pm 1$, global constraint $\prod_{v\in\mathcal{L}} A_v = \prod_{v\notin\mathcal{L}} A_v = +1$, and decoupled $W_y^Z = \pm 1$), Kramers–Wannier duality ($\sigma_j^x = \tau_{j-1}^z\tau_j^z$, $s_{x,j}\sigma_j^z\sigma_{j+1}^z = \tau_j^x$, followed by $\prod_{j\,\mathrm{even}}\tau_j^x$ on even $L$) maps this 1D slice to the **1D chain**
+   $$
+   H_{1\mathrm{D}}(h) = -\sum_{j=1}^L \tau_j^z\tau_{j+1}^z - ih\sum_{j=1}^L \tau_j^x,
+   $$
+   with periodic boundary conditions on $\tau_j^z$ and fermion parity $\prod_j \tau_j^x = s_x$. SymPy verifies the exact Bogoliubov dispersion $\epsilon_k = 2\sqrt{1 - h^2 - 2ih\cos k}$, whose real part satisfies $\min_k \mathrm{Re}\,\epsilon_k = 2\sqrt{1-h^2} > 0$ uniformly in $L$ for all $0 \le h < 1$ (attained at $k=\pi/2$), with an exact 2nd-order exceptional point at $(h_c, k_c) = (1, \pi/2)$ (scaling exponent `0.500000`, $L=8$ even-parity ED agreement `2.31e-14` at $h=0.4$ and `3.00e-14` at $h=1.0$). Thus, **for this 1D single-line-of-edges perturbation**, a centered isolating contour stays gapped without $Q$-conservation up to $h_c=1$. This does **not** prove a thermodynamic-limit gap for the 2D all-edge TFIM.
 3. **2D exact diagonalization (`2×2` full 256-dim vs dual-Ising sector error `2.85e-14`, exact $\Theta$-invariance error `0.00e+00`):**
    - **Case A** (PCR-3061's $H_0$ + $\Theta$-preserving, $Q$-breaking $h\sum_e s_e Z_e$): stays isolated on $2\times 3$ with `gap_c = 3.9601` ($h=0.1$), `3.8410` ($h=0.2$), `3.3779` ($h=0.4$), `2.5533` ($h=0.6$), closing at $h=1.0$.
    - **Case B** (Hermitian toric code $-\sum S_j + i\gamma\sum_e Z_e$, cf. Shackleton & Scheurer `arXiv:2005.09668`): exact $\mathcal{PT}$ protection ($\max|\mathrm{Im}\,E_4| = 0.0$) on even×even $2\times 2$ up to the exact EP at $\gamma=1.0$ (jumping to `2.6533` at $\gamma=1.2$), contrasted with immediate $\mathcal{O}(\gamma^3)$ complex splitting on $2\times 3$ (`0.0008, 0.0061, 0.0503` at $\gamma=0.1, 0.2, 0.4$) and $3\times 3$ (`0.0021, 0.0147, 0.0623`), while the 4-fold complex splitting at $\gamma=0.1$ drops **`9.2×`** from `0.0394` ($2\times 2$) to `0.0043` ($3\times 3$).
    - **Case C** (non-normal nilpotent $i\gamma\sum_e \sigma_e^+$ on $2\times 2$): breaks $A_v, B_p, Q$ completely, yet retains `gap_c = 3.9619` ($\gamma=0.05$), `3.9183` ($\gamma=0.1$), `3.8144` ($\gamma=0.2$), `2.8325` ($\gamma=0.8$) with quadratic $\delta E_4 \approx \gamma^2$ (`0.0025, 0.0100, 0.0394`).
 
-Still, the $\mathbb{Z}_2$ toric code has $\mathcal{I}_{\mathrm{NU}}=0, \rho_{\mathrm{FP}}=1$ (Hermitian-realizable anyon theory), and full 2D analytic proof for non-integrable mixed complex fields $(h_x, h_z)$ remains **open**.
+Still, the $\mathbb{Z}_2$ toric code has $\rho_{\mathrm{FP}}=1$ (Hermitian-realizable anyon theory; $\mathcal{I}_{\mathrm{NU}}=0$ in the standard positive spherical structure), and full 2D analytic proof for the **all-edge 2D TFIM** and non-integrable mixed complex fields $(h_x, h_z)$ remains **open**.
 
 ---
 
@@ -134,22 +160,24 @@ At Fig. 1's parameters $G_x = 2$, $G_y = 1$, $G_z = 2.5 e^{i\pi/3}$, exact 80-dp
 **Code:** `scripts/prove_theorem_5.py` $\to$ `data/results_t5.json`.
 
 Dynamically combining T1–T4 separates all seven candidate classes in the PC-2241 literature:
-- Only **`C7` ($\mathrm{DYL}$ string-net)** simultaneously exhibits a gapped real-spectrum isolating contour (on $2\times 2, 2\times 3$ tori), fractional non-Abelian topological order ($\mathrm{GSD}=4$, exact biorthogonal TQO-1 `9.03e-14`), separation from trivial product states ($\mathrm{GSD}=4$ vs $1$), and intrinsic non-unitary MTC obstruction ($\mathcal{I}_{\mathrm{NU}}=1.0$, $\rho_{\mathrm{FP}}=0.1458980338$, Freedman et al. LR-Hermitian no-go).
-- Classes `C1` (trivial product), `C2`/`C3` ($\mathbb{Z}_2$ toric code), `C5` (dissipative/Zeno FQH $\nu=1/3$), and `C6` (skin-Laughlin KM $\nu=1/2$) all have $\mathcal{I}_{\mathrm{NU}}=0, \rho_{\mathrm{FP}}=1$, while `C4` (exceptional Kitaev) is gapless.
+- Only **`C7` ($\mathrm{DYL}$ string-net)** simultaneously exhibits a gapped real-spectrum isolating contour (on $2\times 2, 2\times 3$ tori), fractional non-Abelian topological order ($\mathrm{GSD}=4$, exact biorthogonal TQO-1 `9.03e-14`), separation from trivial product states ($\mathrm{GSD}=4$ vs $1$), and intrinsic non-pseudo-unitary MTC obstruction (**ENO $\rho_{\mathrm{FP}} = 0.1458980338 < 1$**, Freedman et al. LR-Hermitian no-go).
+- Classes `C1` (trivial product), `C2`/`C3` ($\mathbb{Z}_2$ toric code), `C5` (dissipative/Zeno FQH $\nu=1/3$), and `C6` (skin-Laughlin KM $\nu=1/2$) all have ENO $\rho_{\mathrm{FP}}=1$, while `C4` (exceptional Kitaev) is gapless.
 - All seven classes honestly carry `satisfies_all_PC2241_criteria: false` because generic $Q$-breaking thermodynamic-limit stability of $\mathrm{DYL}$ remains **open**.
 
 ---
 
-## Dynamic Primary-Source Printed-PDF Audit
+## Transcribed-Literature Consistency Check
 
-**Code:** `scripts/audit_literature.py` $\to$ `data/audit_report.json` (zero hardcoded booleans; PDFs inspected privately outside `repo/` via Ghostscript `txtwrite` and `png16m`).
+**Code:** `scripts/audit_literature.py` $\to$ `data/audit_report.json`.
 
-- `11` `checked_by_calculation` entries (**`3` programmatically flagged**):
+*Methodology note:* `scripts/audit_literature.py` does **not** open or parse PDF files at runtime. It compares manually transcribed reference values from primary PDFs (inspected separately outside `repo/` via Ghostscript `txtwrite` and `png16m`) against the computed JSON outputs `data/results_t1..t4.json`, computing `abs_diff`, `rel_diff`, and `flagged = (abs_diff > tol_abs)` arithmetically for every entry.
+
+- `13` `checked_by_calculation` entries (**`3` flagged**):
   - **`AUD-01` [flagged]:** `arXiv:1106.3267` p. 2, Eq. (4) (PNG inspected) prints outer-leg subscripts $F_a, F_b, F_c, F_d, F_d, F_d$ (4 distinct instead of 6: last two should be $F_e, F_f$).
   - **`AUD-03` [flagged]:** `arXiv:2108.05730v3` p. 6, Appendix prints the $\mathrm{su}(2)_k$ truncation rule as $a+b+c \ge k$ instead of $a+b+c \le k$ (giving `1` admissible integer-spin triple at $k=3$ instead of `5`, excluding the vacuum triple $(0,0,0)$).
   - **`AUD-04` [flagged]:** `arXiv:2108.05730v3` p. 4, Eq. (15) prints $|h_2|=|h_3|=2/5$ whereas `arXiv:1902.11241` p. 1 and Galois conjugation $\sigma(e^{4\pi i/5})=e^{-2\pi i/5}$ give conformal weight $|h|=1/5$ (a factor-of-2 convention/typo, $\Delta=2h$ or $\theta=e^{i\pi h}$, while their Eq. (8) correctly writes $e^{\pm 2\pi i/5}$).
-  - Unflagged agreements: `AUD-02` ($2\sqrt{2}\phi^2 = 7.404918$), `AUD-05` ($-\ln D_{\mathrm{YL}}^2 = -0.323507$, diff `1.67e-16`), `AUD-06` (Pauli count `112`), `AUD-07` (`κ_c = 0.598065` vs `~0.60`), `AUD-08` (ideal QGT residual `1.11e-16`, $|C^{LR}|=1$), `AUD-09` (`4` Kitaev EPs), `AUD-10` (PCR-3061 $I(P_{\mathrm{triv}})=0$), `AUD-11` ($\mathrm{DYL}$ torus $\mathrm{GSD}=4$ on $2\times 2, 2\times 3$).
-- `14` `manual_reading_only` background/scoping entries (`1912.10048`, `1812.09133`, `1001.0344`, `1907.07596`, `2005.12635`, `1907.06699`, `2001.04209`, `2005.09668`, `2202.02548`, `2403.03259`, `2607.06934`, `1012.1337`, `2208.01803`, `2409.05852v2`).
+  - Unflagged agreements: `AUD-02` ($2\sqrt{2}\phi^2 = 7.404918$, Frobenius corollary of H. Yang `2601.06821v3` Thm 2.5), `AUD-05` ($-\ln D_{\mathrm{YL}}^2 = -0.323507$, diff `1.67e-16`), `AUD-06` (Pauli count `112`), `AUD-07` (`κ_c = 0.598065` vs `~0.60`), `AUD-08` (ideal QGT residual `1.11e-16`, $|C^{LR}|=1$), `AUD-09` (`4` Kitaev EPs), `AUD-10` (PCR-3061 $I(P_{\mathrm{triv}})=0$), `AUD-11` ($\mathrm{DYL}$ torus $\mathrm{GSD}=4$, code property/Hermitianization loss per `1106.3267` Sec. III), `AUD-12` (exact 80-dps Arb bridge between Yang Thm 2.5 operator-norm defect and $2\sqrt{2}\phi^2$), `AUD-13` (non-positive spherical semion $d_s=-1$ has ENO $\rho_{\mathrm{FP}}=1.0$ despite $\mathcal{I}_{\mathrm{NU}}=1.0$).
+- `16` `manual_reading_only` background/scoping entries (`1912.10048`, `1812.09133`, `1001.0344`, `1907.07596`, `2005.12635`, `1907.06699`, `2001.04209`, `2005.09668`, `2202.02548`, `2403.03259`, `2607.06934`, `1012.1337`, `2208.01803`, `2409.05852v2`, `2601.06821v3`, `math/0203060v11`).
 
 ---
 
@@ -159,5 +187,5 @@ Zero-dependency ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`) reproduce
 
 **Remaining open problems:**
 1. Proving or disproving thermodynamic-limit ($L \to \infty$) stability of the non-Hermitian $\mathrm{DYL}$ string-net model under generic $Q$-breaking local perturbations (both $\Theta$-preserving and $\Theta$-breaking, without imposing stabilizer conservation).
-2. Extending 2D $Q$-breaking stability beyond dual-Ising/1D-integrable slices to generic non-integrable complex fields $(h_x, h_z)$ and non-normal dissipators.
+2. Extending 2D $Q$-breaking stability beyond the 1D single-line-of-edges chain slice to the **2D all-edge TFIM**, generic non-integrable complex fields $(h_x, h_z)$, and non-normal dissipators.
 3. Constructing a 2D interacting non-Hermitian lattice model realizing a **chiral** non-unitary topological order (or proving a Lieb–Robinson no-go theorem for generic non-Hermitian Hamiltonians with finite resolvent bounds).

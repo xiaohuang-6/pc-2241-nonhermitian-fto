@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
-"""Theorem 2 for PC-2241: Exact Levin-Wen string-net realization of the
-non-Hermitian doubled Yang-Lee (DYL) model vs Hermitian doubled Fibonacci (DFib)
-and Hermitianized parent H_DYL^dag H_DYL on honeycomb tori (1x2, 2x2, 2x3).
+"""Theorem 2 for PC-2241: Explicit finite-torus Levin-Wen string-net
+reproduction and benchmark of the non-Hermitian doubled Yang-Lee (DYL) model
+vs Hermitian doubled Fibonacci (DFib) and Hermitianized parent H_DYL^dag H_DYL
+on simple-hexagon honeycomb tori (2x2 Arb80+dense, 2x3 sparse).
+
+Prior work credited: the generalized (biorthogonal) code property of DYL,
+its loss under Hermitianization (H^dag H, H_p^dag H_p, and projector parent
+H_herm), and string-tension perturbation comparisons between DFib, DYL, and
+Hermitianized DYL are established prior results of Freedman, Gukelberger,
+Hastings, Trebst, Troyer, and Wang (arXiv:1106.3267, Sec. III). This script
+provides an independent explicit lattice verification (including 80-dps Arb
+checks on all 175 columns of the 2x2 torus and the explicit indefinite Krein
+metric eta_3 = (-1)^{n_3tau / 2}) and finite-size 2x2 vs 2x3 string-tension
+numbers under real (Theta-preserving) and imaginary (Theta-breaking) fields.
 
 Proves and checks:
   1. Exact plaquette algebra: [B_p, B_q] = 0, B_p^2 = B_p, B_p^T = B_p,
      strict non-Hermiticity ||B_p - B_p^dag||_F > 0 (DYL) vs 0 (DFib).
   2. Exact real integer spectrum with GSD = 4 at E_0 = -N_p.
-  3. 80-dps Arb algebraic check on the 1x2 torus (dim_SN = 15) and exact
-     Galois-conjugation relation (sqrt(5) -> -sqrt(5) in algebraic gauge).
+  3. 80-dps Arb algebraic check on all 175 columns of the simple-hexagon
+     2x2 torus (dim_SN = 175) and exact Galois-conjugation relation
+     (sqrt(5) -> -sqrt(5) in algebraic gauge).
   4. Biorthogonal code property P_GS O_e P_GS = c(O_e) P_GS (holds for DYL)
      vs right-only orthogonal projector P_R O_e P_R (fails for DYL, matching
      Freedman et al. 1106.3267 Sec. III).

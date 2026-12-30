@@ -127,6 +127,33 @@ double run_t1() {
     const double exact_min = std::sqrt(8.0) * phi * phi;
     double max_err = std::abs(min_frob - exact_min);
 
+    // Algebraic bridge to H. Yang (arXiv:2601.06821v3, Theorem 2.5):
+    // mu = (phi + sqrt(phi))^2, D_assoc(YL) = mu - 1, sqrt((mu-1)^2 + (1-1/mu)^2) == 2*sqrt(2)*phi^2
+    const double mu_yang = std::pow(phi + std::sqrt(phi), 2.0);
+    const double frob_from_yang = std::sqrt(std::pow(mu_yang - 1.0, 2.0) + std::pow(1.0 - 1.0 / mu_yang, 2.0));
+    max_err = std::max(max_err, std::abs(frob_from_yang - exact_min));
+
+    // Spherical-structure counterexample for I_NU: semion with d_s = -1, T = diag(1, -i)
+    // yields I_NU = 1.0 while ENO pseudo-unitarity ratio rho_FP = dim(C)/FPdim(C) = 1.0
+    const double inv_s2 = 1.0 / std::sqrt(2.0);
+    Mat S_sn(2, 2), T_sn(2, 2), I2(2, 2);
+    S_sn(0, 0) = cd(inv_s2, 0.0);  S_sn(0, 1) = cd(-inv_s2, 0.0);
+    S_sn(1, 0) = cd(-inv_s2, 0.0); S_sn(1, 1) = cd(-inv_s2, 0.0);
+    T_sn(0, 0) = cd(1.0, 0.0);     T_sn(1, 1) = cd(0.0, -1.0);
+    I2(0, 0) = cd(1.0, 0.0);       I2(1, 1) = cd(1.0, 0.0);
+    max_err = std::max(max_err, frob_norm(mat_sub(mat_mul(mat_dag(S_sn), S_sn), I2)));
+    max_err = std::max(max_err, frob_norm(mat_sub(mat_mul(S_sn, S_sn), I2)));
+    const Mat ST_sn = mat_mul(S_sn, T_sn);
+    const cd xi_sn = std::exp(cd(0.0, -kPi / 4.0));
+    Mat xiI2(2, 2);
+    xiI2(0, 0) = xi_sn;
+    xiI2(1, 1) = xi_sn;
+    max_err = std::max(max_err, frob_norm(mat_sub(mat_mul(mat_mul(ST_sn, ST_sn), ST_sn), xiI2)));
+    const double I_NU_sn = 1.0 - 0.5 * ((S_sn(0, 0).real() > 0.0 ? 1.0 : -1.0) + (S_sn(0, 1).real() > 0.0 ? 1.0 : -1.0));
+    const double rho_FP_sn = (1.0 * 1.0 + (-1.0) * (-1.0)) / (1.0 * 1.0 + 1.0 * 1.0);
+    max_err = std::max(max_err, std::abs(I_NU_sn - 1.0));
+    max_err = std::max(max_err, std::abs(rho_FP_sn - 1.0));
+
     // Build DYL modular S (4x4) and T (4x4)
     const double s_yl[2][2] = {{1.0 / D_yl, d_yl / D_yl}, {d_yl / D_yl, -1.0 / D_yl}};
     Mat S(4, 4), T(4, 4);
@@ -368,7 +395,7 @@ double run_t2() {
 }
 
 double run_t3() {
-    // 1D Jordan-Wigner dispersion check + 2nd-order EP scaling at h=1, k=pi/2
+    // 1D single-line-of-edges Jordan-Wigner chain dispersion check + 2nd-order EP scaling at h=1, k=pi/2
     double max_err = 0.0;
     const double hs[4] = {0.2, 0.5, 0.8, 0.95};
     for (double h : hs) {

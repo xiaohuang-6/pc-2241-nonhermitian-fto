@@ -1,11 +1,15 @@
 {
   "F_symbol_nonunitarity_bound": {
+    "frob_from_yang_bridge_err_arb80": 0.0,
     "min_frob_norm_arb80": "7.40491834728766447840395971706",
     "min_frob_norm_exact": "sqrt(10) + 3*sqrt(2)",
     "min_frob_norm_sq_exact": "12*sqrt(5) + 28",
     "minimizer_condition": "|c| = 1 (arg(c) unconstrained; complex symmetric orthogonal at c = 1)",
+    "prior_work_credit": "H. Yang, arXiv:2601.06821v3, Sec. 2.1 / Theorem 2.5 (operator-norm associator defect D_assoc(YL) = (phi+sqrt(phi))^2 - 1 at r = v^2/u = 1)",
     "second_derivative_at_r1": 48.3606797749979,
-    "theta_independent": true
+    "theta_independent": true,
+    "yang_operator_defect_arb80": "7.35241003204277419705313576389",
+    "yang_operator_defect_exact": "-1 + (1 + sqrt(5) + sqrt(2)*sqrt(1 + sqrt(5)))**2/4"
   },
   "biorthogonal_tee_scaling": {
     "DFib_Re_intercept": -1.285930781276651,
@@ -118,7 +122,8 @@
         1.0,
         1.618033988749895
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "1",
         "tau"
@@ -183,7 +188,8 @@
         1.0,
         1.618033988749895
       ],
-      "is_nonunitary_mtc": true,
+      "has_negative_d_in_chosen_spherical_structure": true,
+      "is_non_pseudounitary_ENO": true,
       "labels": [
         "1",
         "tau"
@@ -254,7 +260,8 @@
         1.618033988749895,
         2.618033988749895
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "(1,1)",
         "(1,taubar)",
@@ -347,7 +354,8 @@
         1.618033988749895,
         2.618033988749895
       ],
-      "is_nonunitary_mtc": true,
+      "has_negative_d_in_chosen_spherical_structure": true,
+      "is_non_pseudounitary_ENO": true,
       "labels": [
         "(1,1)",
         "(1,taubar)",
@@ -440,7 +448,8 @@
         1.0,
         1.0
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "(1,1)",
         "(1,sbar)",
@@ -534,7 +543,8 @@
         1.0,
         1.0
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "1",
         "a",
@@ -590,6 +600,73 @@
         }
       }
     },
+    "semion_nonunitary_spherical": {
+      "D_squared": 2.0,
+      "D_squared_exact": "2",
+      "FPdim": 2.0,
+      "FPdim_exact": "2",
+      "I_NU": 1.0,
+      "I_NU_exact": "1",
+      "Re_S_top_minus_ln_D": -0.3465735902799727,
+      "ST3_err": 0.0,
+      "S_matrix_0_row_signs": [
+        1,
+        -1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 2.220446049250313e-16,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [],
+      "chiral_central_charge_mod8": -1.0,
+      "fp_dimensions": [
+        1.0,
+        1.0
+      ],
+      "has_negative_d_in_chosen_spherical_structure": true,
+      "is_non_pseudounitary_ENO": false,
+      "labels": [
+        "1",
+        "s"
+      ],
+      "min_quantum_dim": -1.0,
+      "minus_ln_sqrt_FPdim": -0.34657359027997264,
+      "name": "semion_nonunitary_spherical",
+      "quantum_dimensions": [
+        1.0,
+        -1.0
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "-1"
+      ],
+      "rank_gsd_torus": 2,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 0,
+      "unique_verlinde_vacuum": null,
+      "valid_verlinde_vacua": [
+        "1",
+        "s"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "s": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        }
+      }
+    },
     "toric_code_DZ2": {
       "D_squared": 4.0,
       "D_squared_exact": "4",
@@ -618,7 +695,8 @@
         1.0,
         1.0
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "1",
         "e",
@@ -708,7 +786,8 @@
       "fp_dimensions": [
         1.0
       ],
-      "is_nonunitary_mtc": false,
+      "has_negative_d_in_chosen_spherical_structure": false,
+      "is_non_pseudounitary_ENO": false,
       "labels": [
         "1"
       ],
@@ -769,7 +848,8 @@
           2.246979603717467,
           1.8019377358048383
         ],
-        "is_nonunitary_mtc": false,
+        "has_negative_d_in_chosen_spherical_structure": false,
+        "is_non_pseudounitary_ENO": false,
         "labels": [
           "0",
           "1",
@@ -861,7 +941,8 @@
           4.048917339522306,
           3.246979603717467
         ],
-        "is_nonunitary_mtc": false,
+        "has_negative_d_in_chosen_spherical_structure": false,
+        "is_non_pseudounitary_ENO": false,
         "labels": [
           "(0,0)",
           "(0,1)",
@@ -1009,7 +1090,8 @@
           2.246979603717467,
           1.8019377358048383
         ],
-        "is_nonunitary_mtc": true,
+        "has_negative_d_in_chosen_spherical_structure": true,
+        "is_non_pseudounitary_ENO": true,
         "labels": [
           "0",
           "1",
@@ -1101,7 +1183,8 @@
           4.048917339522306,
           3.246979603717467
         ],
-        "is_nonunitary_mtc": true,
+        "has_negative_d_in_chosen_spherical_structure": true,
+        "is_non_pseudounitary_ENO": true,
         "labels": [
           "(0,0)",
           "(0,1)",
@@ -1249,7 +1332,8 @@
           2.246979603717467,
           1.8019377358048383
         ],
-        "is_nonunitary_mtc": true,
+        "has_negative_d_in_chosen_spherical_structure": true,
+        "is_non_pseudounitary_ENO": true,
         "labels": [
           "0",
           "1",
@@ -1341,7 +1425,8 @@
           4.048917339522306,
           3.246979603717467
         ],
-        "is_nonunitary_mtc": true,
+        "has_negative_d_in_chosen_spherical_structure": true,
+        "is_non_pseudounitary_ENO": true,
         "labels": [
           "(0,0)",
           "(0,1)",
@@ -1464,5 +1549,5 @@
     }
   ],
   "theorem": "T1",
-  "title": "Exact Q(sqrt(5)) Galois duality, gauge-invariant F-symbol non-unitarity, Verlinde-vacuum uniqueness, and basis-independent modular invariants"
+  "title": "Exact Q(sqrt(5)) Galois duality, Yang-Lee F-symbol Frobenius-norm corollary to H. Yang (2601.06821v3 Thm 2.5), spherical-structure semion counterexample, and ENO (math/0203060 Sec. 8.4) pseudo-unitarity ratio"
 }

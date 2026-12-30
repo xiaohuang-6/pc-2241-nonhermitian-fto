@@ -21,12 +21,12 @@
       "computed_value": 7.404918347287665,
       "flagged": false,
       "id": "AUD-02",
-      "location": "p. 3, Eq. (8)",
-      "note": "Exact match: no gauge choice c != 0 makes F_YL unitary (sharp lower bound 2*sqrt(2)*phi^2 attained at |c|=1).",
-      "printed_claim": "min ||F_YL(c)^dag F_YL(c) - I||_F over all gauges c != 0 is strictly positive (2*sqrt(2)*phi^2 = 7.404918...)",
+      "location": "2601.06821v3 Sec. 2.1 Thm 2.5; 1106.3267 p. 3 Eq. (8)",
+      "note": "Exact match: Frobenius-norm corollary of H. Yang (arXiv:2601.06821v3, Theorem 2.5), attained at the same gauge r = v^2/u = 1 (|c| = 1).",
+      "printed_claim": "min ||F_YL(c)^dag F_YL(c) - I||_F over all gauges c != 0 equals 2*sqrt(2)*phi^2 = 7.404918... (Frobenius-norm corollary of Yang's operator-norm defect D_assoc(YL) = (phi+sqrt(phi))^2 - 1 at r = 1)",
       "printed_value": 7.404918347287665,
       "rel_diff": 0.0,
-      "source": "arXiv:1106.3267 (Freedman et al., PRB 85, 045414 (2012))",
+      "source": "arXiv:2601.06821v3 (H. Yang, Thm 2.5) & arXiv:1106.3267 Eq. (8)",
       "status": "agrees_within_tolerance",
       "tol_abs": 1e-10
     },
@@ -156,14 +156,44 @@
       "computed_value": 4.0,
       "flagged": false,
       "id": "AUD-11",
-      "location": "p. 3, Sec. II-B (torus GSD and real spectrum)",
-      "note": "Verified on 2x2 (Arb80 + dense, dim=175) and 2x3 (sparse, dim=2250) simple-hexagon tori.",
-      "printed_claim": "GSD of non-Hermitian DYL Levin-Wen string-net on a torus equals 4 with strictly real eigenvalues",
+      "location": "1106.3267 p. 4 Sec. III; 2108.05730v3 p. 3 Sec. II-B",
+      "note": "Verified independently on 2x2 (Arb80 + dense, dim=175) and 2x3 (sparse, dim=2250) simple-hexagon tori, reproducing the generalized code property, its loss under Hermitianization, and string-tension comparison of arXiv:1106.3267 Sec. III.",
+      "printed_claim": "GSD of non-Hermitian DYL Levin-Wen string-net on a torus equals 4 with strictly real eigenvalues (generalized code property, Hermitianization loss, and string-tension comparison are prior results of 1106.3267 Sec. III)",
       "printed_value": 4.0,
       "rel_diff": 0.0,
-      "source": "arXiv:2108.05730v3 (Chen, Lao, Yu, Hung, 2022)",
+      "source": "arXiv:1106.3267 Sec. III (Freedman et al., 2012) & arXiv:2108.05730v3 Sec. II-B (Chen et al., 2022)",
       "status": "agrees_within_tolerance",
       "tol_abs": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 0.0,
+      "flagged": false,
+      "id": "AUD-12",
+      "location": "Sec. 2.1, Theorem 2.5",
+      "note": "Exact 80-dps Arb agreement linking Yang's Theorem 2.5 operator-norm defect to the Frobenius-norm corollary.",
+      "printed_claim": "Exact bridge sqrt((mu-1)^2 + (1-1/mu)^2) - 2*sqrt(2)*phi^2 = 0 for mu = (phi+sqrt(phi))^2 (operator-norm defect D_assoc(YL) = mu - 1)",
+      "printed_value": 0.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2601.06821v3 (H. Yang, Associator Defects in Non-Unitary String-Nets)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-70
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 1.0,
+      "flagged": false,
+      "id": "AUD-13",
+      "location": "ENO Sec. 8.4 & Prop. 8.23",
+      "note": "Confirmed: rho_FP = 1.0 while I_NU = 1.0, demonstrating why I_NU is dropped as a unitarizability obstruction in favor of ENO's rho_FP.",
+      "printed_claim": "Unitarizable semion with non-positive spherical structure d_s = -1, T = diag(1, -i) has ENO pseudo-unitarity ratio rho_FP = dim(C)/FPdim(C) = 1.0 even though I_NU = 1.0",
+      "printed_value": 1.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:math/0203060v11 (Etingof, Nikshych, Ostrik, Sec. 8.4) & #14669 review comment",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-12
     }
   ],
   "manual_reading_only": [
@@ -250,16 +280,29 @@
       "id": "MAN-14",
       "role": "Unitary string-net anyon condensation framework (background contrast; distinct from Galois-conjugate non-unitary DYL).",
       "source": "arXiv:2409.05852v2 (Zhao & Wan, Sep 2024)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-15",
+      "role": "Prior work establishing Yang-Lee F-matrix gauge optimization and operator-norm defect D_assoc(YL) = (phi+sqrt(phi))^2 - 1 at r = 1 (Theorem 2.5).",
+      "source": "arXiv:2601.06821v3 (H. Yang, Associator Defects in Non-Unitary String-Nets)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-16",
+      "role": "Prior work defining pseudo-unitarity dim(C) = FPdim(C) (rho_FP = 1, Sec. 8.4) and unique positive spherical structure on pseudo-unitary fusion categories (Prop. 8.23).",
+      "source": "arXiv:math/0203060v11 (P. Etingof, D. Nikshych, V. Ostrik, On Fusion Categories)"
     }
   ],
+  "methodology_note": "Transcribed-literature consistency check: this script does NOT open or parse PDFs at runtime; it compares manually transcribed values from primary PDFs (inspected separately outside the repo) against computed T1-T4 JSON outputs.",
   "summary": {
     "flagged_ids": [
       "AUD-01",
       "AUD-03",
       "AUD-04"
     ],
-    "total_checked_by_calculation": 11,
+    "total_checked_by_calculation": 13,
     "total_flagged": 3,
-    "total_manual_reading_only": 14
+    "total_manual_reading_only": 16
   }
 }

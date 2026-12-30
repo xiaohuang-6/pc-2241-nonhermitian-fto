@@ -14,12 +14,12 @@ for arg in "$@"; do
 done
 
 export PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-echo "=== [1/6] Running T1..T5 + Dynamic PDF Audit ==="
+echo "=== [1/6] Running T1..T5 + Transcribed-Literature Consistency Check ==="
 python3 -B scripts/prove_theorem_1.py
 python3 -B scripts/prove_theorem_2.py
 python3 -B scripts/prove_theorem_3.py

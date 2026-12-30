@@ -7,9 +7,13 @@ Computes and verifies:
   1. Exact reproduction of PCR-3061's trivial product counterexample
      H_triv = i sum_j Z_j with Theta = (prod_j X_j) K giving I(P) = 0 (proving
      why I(P) cannot diagnose topological order).
-  2. Exact 1D Jordan-Wigner thermodynamic-limit theorem for the rotated dual
-     slice of H_0 = i sum S_j + h sum Z_e (no Q-conservation!):
-       -i (H_0 + h V) = sum S_j - i h sum Z_e  =>  H_1D(h) = -sum s_j^z s_{j+1}^z - i h sum s_j^x
+  2. Exact 1D Jordan-Wigner thermodynamic-limit theorem for a SINGLE-LINE-OF-EDGES
+     Q-breaking perturbation V_line = h sum_{e in L} Z_e along one closed line L
+     of edges of H_0 = i sum S_j (with all stars outside L unperturbed and B_p=+1;
+     acting on ALL edges instead maps the toric code to a 2D TFIM, studied only
+     by finite-size 2D ED in item 3 below!):
+       -i (H_0|_L + h V_line) = sum_{v in L} A_v - i h sum_{e in L} Z_e
+     which is Kramers-Wannier dual to the 1D chain H_1D(h) = -sum tau_j^z tau_{j+1}^z - i h sum tau_j^x
      with exact dispersion eps_k = 2 sqrt(1 - h^2 - 2 i h cos k):
        min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for all 0 <= h < 1, exact 2nd-order EP at h = 1, k = pi/2!
   3. 2D square-lattice toric code ED (2x2 torus: 8 qubits, 256 dim; 2x3 torus:
@@ -535,9 +539,11 @@ def main() -> None:
 
     out = {
         "theorem": "T3",
-        "title": "Q-breaking local perturbations in non-Hermitian Z_2 toric codes: PCR-3061 triviality check, exact 1D Jordan-Wigner thermodynamic theorem, and 2D ED atlas",
+        "title": "Q-breaking local perturbations in non-Hermitian Z_2 toric codes: PCR-3061 triviality check, exact 1D single-line Jordan-Wigner chain theorem, and finite-size 2D ED atlas",
         "pcr3061_trivial_counterexample_I_P": I_triv_vals,
         "exact_1d_jw_theorem": {
+            "scope": "1D chain result: perturbation V_line = h sum_{e in L} Z_e acts ONLY along a single closed line L of edges (NOT on all edges of the 2D torus, which maps to a 2D TFIM)",
+            "kw_duality": "-i(i sum_{v in L} A_v + h sum_{e in L} Z_e) = sum_{v in L} A_v - i h sum_{e in L} Z_e <-> H_1D(h) = -sum tau_j^z tau_{j+1}^z - i h sum tau_j^x",
             "dispersion_identity_verified": True,
             "formula": "eps_k = 2 * sqrt(1 - h^2 - 2*i*h*cos(k))",
             "EP_location": {"h_c": 1.0, "k_c": math.pi / 2, "exponent": ep_exp},
@@ -556,12 +562,15 @@ def main() -> None:
         "case_B_herm_tc_plus_imag_Z": case_B,
         "case_C_nonnormal_nilpotent_sigma_plus_2x2": case_C,
         "honest_scope_note": (
-            "The exact 1D rotated dual slice proves a thermodynamic-limit Q-breaking uniform bulk gap "
-            "min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1. "
-            "In 2D, exact ED on 2x2, 2x3, and 3x3 tori confirms Q-breaking stability windows with centered "
-            "isolating contours (and exact splitting/EP behavior), while showing that the Z_2 toric code "
-            "remains Hermitian-realizable (I_NU = 0, rho_FP = 1). Full 2D analytic proof of Q-breaking stability "
-            "for non-integrable mixed (h_x, h_z) complex fields without Q-conservation remains OPEN."
+            "The exact 1D Jordan-Wigner result proves a thermodynamic-limit Q-breaking uniform bulk gap "
+            "min_k Re(eps_k) = 2 sqrt(1 - h^2) > 0 for 0 <= h < 1 with an exact 2nd-order EP at h = 1 ONLY "
+            "when the field V_line = h sum_{e in L} Z_e acts along a single closed line L of edges (leaving "
+            "off-line stars unperturbed). Turning on h sum_e Z_e on ALL edges maps the B_p=+1 sector of the "
+            "toric code to a 2D non-Hermitian transverse-field Ising model, for which we do NOT prove a "
+            "thermodynamic-limit gap here; instead, exact ED on 2x2, 2x3, and 3x3 tori illustrates finite-size "
+            "Q-breaking stability windows and EP behavior, while the Z_2 toric code remains Hermitian-realizable "
+            "(ENO pseudo-unitarity ratio rho_FP = 1). Full 2D analytic proof of Q-breaking stability for the "
+            "2D all-edge TFIM and mixed (h_x, h_z) complex fields without Q-conservation remains OPEN."
         ),
     }
 

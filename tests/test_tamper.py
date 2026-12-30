@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Adversarial tamper suite for PC-2241 (34 independent checks).
+"""Adversarial tamper suite for PC-2241 (36 independent checks).
 
 Verifies that tampering with:
   - -O / PYTHONOPTIMIZE=1 runtime policy (must exit literally 2)
-  - T1 algebraic/modular/Galois/Verlinde/F-symbol invariants
+  - T1 algebraic/modular/Galois/Verlinde/F-symbol invariants, Yang 2601.06821 bridge,
+    and spherical-structure semion counterexample (I_NU=1, rho_FP=1)
   - T2 DYL Levin-Wen plaquette/Krein/TQO-1/GSD invariants
-  - T3 PCR-3061 counterexample, 1D JW EP, 2D toric-code dual-Ising checks
+  - T3 PCR-3061 counterexample, 1D single-line JW EP, 2D toric-code dual-Ising checks
   - T4 Kapit-Mueller flat band/ideal QGT/Chern/Pauli-112 & Kitaev 4-EP checks
-  - T5 unified 7-class atlas honest-scoping constraints
-  - audit_literature.py dynamic flagging (zero hardcoded booleans)
+  - T5 unified 7-class atlas honest-scoping constraints (anchored on ENO rho_FP)
+  - audit_literature.py transcribed-value arithmetic flagging
   - manifest.json SHA-256 integrity
 is reliably detected and rejected.
 """
@@ -52,12 +53,17 @@ def validate_t1(d: dict) -> bool:
     phi = (1.0 + math.sqrt(5.0)) / 2.0
     if abs(float(d["F_symbol_nonunitarity_bound"]["min_frob_norm_arb80"]) - math.sqrt(8.0) * (phi**2)) > 1e-10:
         return False
+    if float(d["F_symbol_nonunitarity_bound"]["frob_from_yang_bridge_err_arb80"]) > 1e-75:
+        return False
     dyl = d["mtcs"]["doubled_YL_DYL"]
     dfib = d["mtcs"]["doubled_Fib_DFib"]
     triv = d["mtcs"]["trivial"]
-    if dyl["rank_gsd_torus"] != 4 or dyl["I_NU"] != 1.0:
+    sem_neg = d["mtcs"]["semion_nonunitary_spherical"]
+    if dyl["rank_gsd_torus"] != 4 or dyl["I_NU"] != 1.0 or not dyl["is_non_pseudounitary_ENO"]:
         return False
     if abs(dyl["rho_FP"] - phi**-4) > 1e-10:
+        return False
+    if sem_neg["I_NU"] != 1.0 or abs(sem_neg["rho_FP"] - 1.0) > 1e-10 or sem_neg["is_non_pseudounitary_ENO"]:
         return False
     if dyl["unique_verlinde_vacuum"] != "(1,1)":
         return False
@@ -149,15 +155,18 @@ def validate_t5(d: dict) -> bool:
     if any(c["satisfies_all_PC2241_criteria"] for c in d["classes"]):
         return False
     for c in d["classes"]:
-        if c["I_NU"] is not None and not c["nonunitary_mtc_obstruction"]:
-            if c["I_NU"] != 0.0 or abs(c["rho_FP"] - 1.0) > 1e-12:
+        if c["rho_FP"] is not None and not c["nonunitary_mtc_obstruction"]:
+            if abs(c["rho_FP"] - 1.0) > 1e-12 or c["is_non_pseudounitary_ENO"]:
                 return False
+    iss = d["invariant_separation_summary"]
+    if iss["I_NU_semion_d_minus1_counterexample"] != 1.0 or abs(iss["rho_FP_semion_d_minus1_counterexample"] - 1.0) > 1e-12:
+        return False
     return True
 
 
 def validate_audit(d: dict) -> bool:
     checked = d["checked_by_calculation"]
-    if len(checked) < 10:
+    if len(checked) < 12:
         return False
     re_flags = 0
     for e in checked:
@@ -236,6 +245,8 @@ def main() -> None:
     expect_reject("t1_broken_pentagon_YL", lambda: mutate_t1(lambda c: c["galois_Qsqrt5"].__setitem__("pentagon_YL_err", 1e-3)))
     expect_reject("t1_wrong_TEE_gap", lambda: mutate_t1(lambda c: c["biorthogonal_tee_scaling"].__setitem__("DYL_minus_DFib_gamma_gap", 0.0)))
     expect_reject("t1_fake_trivial_GSD_4", lambda: mutate_t1(lambda c: c["mtcs"]["trivial"].__setitem__("rank_gsd_torus", 4)))
+    expect_reject("t1_semion_neg_d_misclassified_obstructed", lambda: mutate_t1(lambda c: c["mtcs"]["semion_nonunitary_spherical"].__setitem__("is_non_pseudounitary_ENO", True)))
+    expect_reject("t1_yang_2601_06821_bridge_broken", lambda: mutate_t1(lambda c: c["F_symbol_nonunitarity_bound"].__setitem__("frob_from_yang_bridge_err_arb80", 1e-3)))
 
     # --- 15-20: T2 tampers ---
     def mutate_t2(fn):
@@ -280,7 +291,7 @@ def main() -> None:
         return validate_t5(c)
 
     expect_reject("t5_overclaim_all_criteria", lambda: mutate_t5(lambda c: c["classes"][6].__setitem__("satisfies_all_PC2241_criteria", True)))
-    expect_reject("t5_fake_unitary_nonunitarity", lambda: mutate_t5(lambda c: c["classes"][1].__setitem__("I_NU", 1.0)))
+    expect_reject("t5_fake_unitary_rho_FP", lambda: mutate_t5(lambda c: c["classes"][1].__setitem__("rho_FP", 0.5)))
 
     # --- 32-33: Dynamic audit tampers ---
     def mutate_aud(fn):

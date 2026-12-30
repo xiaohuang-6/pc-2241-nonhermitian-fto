@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Theorem 1 for PC-2241: Exact Q(sqrt(5)) Galois duality, gauge-invariant
-non-unitarity of the Yang-Lee F-symbol, Verlinde-vacuum uniqueness, and
-basis-independent modular non-unitarity invariants across unitary and
-non-unitary 2+1D topological orders.
+"""Theorem 1 for PC-2241: Exact Q(sqrt(5)) Galois duality, Yang-Lee F-symbol
+Frobenius-norm corollary to H. Yang (arXiv:2601.06821v3, Theorem 2.5),
+Verlinde-vacuum test, non-unitary spherical semion counterexample for I_NU,
+and Etingof-Nikshych-Ostrik (arXiv:math/0203060v11, Sec. 8.4) pseudo-unitarity
+ratio rho_FP = dim(C) / FPdim(C).
+
+Note on spherical-structure dependence: I_NU detects negative categorical
+dimensions in a *chosen* spherical structure (it equals 1 on the unitarizable
+semion with d_s = -1, T = diag(1, -i)), so I_NU is NOT used as a categorical
+obstruction to unitarizability. The true obstruction is ENO's pseudo-unitarity
+ratio rho_FP < 1.
 
 Uses exact SymPy algebraic arithmetic and 80-dps python-flint Arb enclosures.
 Refuses -O / PYTHONOPTIMIZE execution with exit code 2.
@@ -148,23 +155,39 @@ def analyze_mtc(
         diff = abs(S_num[vacuum_idx][a] / S_num[vacuum_idx][vacuum_idx] - d_num[a])
         require(diff < 1e-12, f"{name}: S_0a/S_00 != d_a for a={labels[a]} ({diff})")
 
-    # Verlinde vacuum uniqueness test
+    # Verlinde vacuum test and spherical-structure distinction
     verlinde = verify_verlinde_for_all_vacua(S_sym, labels)
     all_pos_rows = [
         labels[i] for i in range(r)
         if all(abs(S_num[i][j].imag) < 1e-12 and S_num[i][j].real > 0 for j in range(r))
     ]
 
+    D2_num_pre = sum(v.real**2 for v in d_num)
+    FPdim_num_pre = sum(v**2 for v in fp_num)
+    rho_FP_pre = D2_num_pre / FPdim_num_pre
+    is_non_pseudounitary_pre = bool(rho_FP_pre < 1.0 - 1e-12)
     min_d_pre = min(v.real for v in d_num)
-    is_nonunitary_pre = bool(min_d_pre < 0.0)
-    if is_nonunitary_pre:
+
+    if is_non_pseudounitary_pre:
+        # Non-pseudo-unitary Galois conjugates (YL, DYL, su(2)_5 g=2,3): unique valid Verlinde vacuum, not all-positive.
         require(
             verlinde["valid_vacua"] == [labels[vacuum_idx]],
             f"{name}: expected unique Verlinde vacuum {[labels[vacuum_idx]]}, got {verlinde['valid_vacua']}",
         )
         require(
             labels[vacuum_idx] not in all_pos_rows,
-            f"{name}: non-unitary vacuum unexpectedly all-positive",
+            f"{name}: non-pseudo-unitary vacuum unexpectedly all-positive",
+        )
+    elif min_d_pre < 0.0:
+        # Pseudo-unitary category equipped with a NON-positive spherical structure (e.g. semion with d_s = -1):
+        # vacuum is valid under Verlinde, rho_FP == 1, yet S_0 row is NOT all-positive!
+        require(
+            labels[vacuum_idx] in verlinde["valid_vacua"],
+            f"{name}: vacuum {labels[vacuum_idx]} not valid in {verlinde['valid_vacua']}",
+        )
+        require(
+            labels[vacuum_idx] not in all_pos_rows,
+            f"{name}: negative-d spherical structure should not have all-positive vacuum row",
         )
     else:
         require(
@@ -173,7 +196,7 @@ def analyze_mtc(
         )
         require(
             all_pos_rows == [labels[vacuum_idx]],
-            f"{name}: unitary MTC expected unique all-positive row {[labels[vacuum_idx]]}, got {all_pos_rows}",
+            f"{name}: positive-spherical unitary MTC expected unique all-positive row {[labels[vacuum_idx]]}, got {all_pos_rows}",
         )
 
     # Basis-independent non-unitarity invariants
@@ -242,7 +265,8 @@ def analyze_mtc(
         "S_unitarity_err": s_uni_err,
         "T_unitarity_err": t_uni_err,
         "ST3_err": st3_err,
-        "is_nonunitary_mtc": bool(min_d < 0.0 or float(I_NU) > 0.0 or rho_FP_num < 1.0 - 1e-12),
+        "is_non_pseudounitary_ENO": bool(rho_FP_num < 1.0 - 1e-12),
+        "has_negative_d_in_chosen_spherical_structure": bool(min_d < 0.0 or float(I_NU) > 0.0),
     }
 
 
@@ -323,6 +347,16 @@ def main() -> None:
     require(sp.simplify(frob_min_sq - 8 * phi**4) == 0, "min ||F^dag F - I||_F^2 != 8*phi^4")
     frob_min = sp.simplify(2 * sp.sqrt(2) * phi**2)
 
+    # Exact algebraic bridge to H. Yang (arXiv:2601.06821v3, Theorem 2.5):
+    # Operator-norm associator defect D_assoc(YL) = mu - 1 where mu = (phi + sqrt(phi))^2,
+    # attained at the same minimizing ratio r = v^2/u = 1 (|c| = 1).
+    # At r = 1, singular values squared are mu and 1/mu, so:
+    #   sqrt((mu - 1)^2 + (1 - 1/mu)^2) == 2*sqrt(2)*phi^2 (exact Frobenius-norm corollary!).
+    mu_yang = (phi + sp.sqrt(phi)) ** 2
+    d_assoc_yang = sp.simplify(mu_yang - 1)
+    frob_from_yang = sp.simplify(sp.sqrt((mu_yang - 1) ** 2 + (1 - 1 / mu_yang) ** 2))
+    require(sp.simplify(frob_from_yang - frob_min) == 0, "Frobenius bridge to Yang 2601.06821 Thm 2.5 failed")
+
     # --- 1b. Verify 80-dps Arb enclosure of unitarity bound and Galois identities ---
     sqrt5_a = flint.arb(5).sqrt()
     phi_a = (flint.arb(1) + sqrt5_a) / 2
@@ -330,6 +364,10 @@ def main() -> None:
     require(abs(phi_a**2 - phi_a - 1) < flint.arb("1e-77"), "Arb phi quadratic")
     require(abs(dyl_a**2 - dyl_a - 1) < flint.arb("1e-77"), "Arb dyl quadratic")
     frob_min_a = flint.arb(8).sqrt() * (phi_a**2)
+    mu_yang_a = (phi_a + phi_a.sqrt()) ** 2
+    d_assoc_yang_a = mu_yang_a - 1
+    frob_from_yang_a = ((mu_yang_a - 1) ** 2 + (1 - 1 / mu_yang_a) ** 2).sqrt()
+    require(abs(frob_from_yang_a - frob_min_a) < flint.arb("1e-77"), "Arb Yang Thm 2.5 bridge failed")
     D_fib_sq_a = flint.arb(1) + phi_a**2
     D_yl_sq_a = flint.arb(1) + dyl_a**2
     rho_dyl_a = (D_yl_sq_a / D_fib_sq_a) ** 2
@@ -419,7 +457,7 @@ def main() -> None:
         is_achiral=True,
     )
 
-    # 2c. Doubled semion D(Z_2^omega) = Sem x Sembar
+    # 2c. Doubled semion D(Z_2^omega) = Sem x Sembar, plus non-positive spherical structure semion counterexample!
     S_sem = sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)
     T_sem = sp.diag(1, sp.I)
     mtc_ds = analyze_mtc(
@@ -431,6 +469,22 @@ def main() -> None:
         [sp.Integer(1)] * 4,
         is_achiral=True,
     )
+    # Spherical-structure counterexample flagged in review (#14669):
+    # Semion modular data with non-positive spherical structure d_s = -1, T = diag(1, -i)
+    # yields I_NU = 1 even though the underlying braided fusion category is unitarizable (ENO rho_FP = 1).
+    S_sem_neg = sp.Matrix([[1, -1], [-1, -1]]) / sp.sqrt(2)
+    T_sem_neg = sp.diag(1, -sp.I)
+    mtc_sem_neg = analyze_mtc(
+        "semion_nonunitary_spherical",
+        ["1", "s"],
+        S_sem_neg,
+        T_sem_neg,
+        [sp.Integer(1), sp.Integer(-1)],
+        [sp.Integer(1), sp.Integer(1)],
+        is_achiral=False,
+    )
+    require(mtc_sem_neg["I_NU"] == 1.0 and abs(mtc_sem_neg["rho_FP"] - 1.0) < 1e-12, "semion d_s=-1 check failed")
+    require(not mtc_sem_neg["is_non_pseudounitary_ENO"], "semion d_s=-1 must be ENO pseudo-unitary")
 
     # 2d. Laughlin nu = 1/3 bosonic/modular core A_3 = SU(3)_1 (chiral c_- = 2 mod 8, rank 3, GSD = 3;
     #     note fermionic nu=1/3 adds transparent fermion {1, psi} with electron h = 3/2, theta_a = e^{i pi/3})
@@ -669,7 +723,7 @@ def main() -> None:
 
     out = {
         "theorem": "T1",
-        "title": "Exact Q(sqrt(5)) Galois duality, gauge-invariant F-symbol non-unitarity, Verlinde-vacuum uniqueness, and basis-independent modular invariants",
+        "title": "Exact Q(sqrt(5)) Galois duality, Yang-Lee F-symbol Frobenius-norm corollary to H. Yang (2601.06821v3 Thm 2.5), spherical-structure semion counterexample, and ENO (math/0203060 Sec. 8.4) pseudo-unitarity ratio",
         "galois_Qsqrt5": {
             "phi_arb80": arb_to_str(phi_a, 30),
             "d_tau_YL_arb80": arb_to_str(dyl_a, 30),
@@ -680,6 +734,10 @@ def main() -> None:
             "pentagon_YL_err": pent_yl_err,
         },
         "F_symbol_nonunitarity_bound": {
+            "prior_work_credit": "H. Yang, arXiv:2601.06821v3, Sec. 2.1 / Theorem 2.5 (operator-norm associator defect D_assoc(YL) = (phi+sqrt(phi))^2 - 1 at r = v^2/u = 1)",
+            "yang_operator_defect_exact": str(d_assoc_yang),
+            "yang_operator_defect_arb80": arb_to_str(d_assoc_yang_a, 30),
+            "frob_from_yang_bridge_err_arb80": float(abs(frob_from_yang_a - frob_min_a)),
             "min_frob_norm_sq_exact": str(frob_min_sq),
             "min_frob_norm_exact": str(frob_min),
             "min_frob_norm_arb80": arb_to_str(frob_min_a, 30),
@@ -691,6 +749,7 @@ def main() -> None:
             "trivial": mtc_triv,
             "toric_code_DZ2": mtc_tc,
             "doubled_semion": mtc_ds,
+            "semion_nonunitary_spherical": mtc_sem_neg,
             "laughlin_1_3": mtc_l3,
             "chiral_Fib": mtc_fib,
             "doubled_Fib_DFib": mtc_dfib,

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Theorem 5 for PC-2241: Unified 7-class diagnostic atlas dynamically
-synthesized from T1-T4 outputs (zero hardcoded pass/fail booleans).
+"""Theorem 5 for PC-2241: Unified 7-class diagnostic atlas synthesized from
+T1-T4 outputs.
+
+Obstruction criterion: strictly Etingof-Nikshych-Ostrik's (arXiv:math/0203060v11,
+Sec. 8.4) pseudo-unitarity ratio rho_FP = dim(C) / FPdim(C) < 1 (NOT I_NU,
+which depends on the spherical structure — e.g. I_NU = 1 on the unitarizable
+semion with d_s = -1, T = diag(1, -i), where rho_FP = 1).
 
 Directly compares every major candidate mechanism in the PC-2241 literature
 against the exact requirements of the problem statement:
@@ -50,7 +55,8 @@ def main() -> None:
             "min_quantum_dim": m["min_quantum_dim"],
             "Re_S_top_minus_ln_D": m["Re_S_top_minus_ln_D"],
             "unique_verlinde_vacuum": m["unique_verlinde_vacuum"],
-            "is_nonunitary_mtc": bool(m["min_quantum_dim"] < 0.0 or m["I_NU"] > 0.0 or m["rho_FP"] < 1.0 - 1e-12),
+            "is_non_pseudounitary_ENO": bool(m["rho_FP"] < 1.0 - 1e-12),
+            "has_negative_d_in_chosen_spherical_structure": bool(m["min_quantum_dim"] < 0.0 or m["I_NU"] > 0.0),
         }
 
     # Dynamically extract representative numbers from T2, T3, T4
@@ -115,7 +121,8 @@ def main() -> None:
             "min_quantum_dim": None,
             "Re_S_top_minus_ln_D": None,
             "unique_verlinde_vacuum": None,
-            "is_nonunitary_mtc": False,
+            "is_non_pseudounitary_ENO": False,
+            "has_negative_d_in_chosen_spherical_structure": False,
             "I_P_antiunitary_example": None,
             "has_isolating_contour": bool(kit["is_gapped"]),
             "fractional_topological_order": True,
@@ -147,7 +154,8 @@ def main() -> None:
             "min_quantum_dim": 1.0,
             "Re_S_top_minus_ln_D": -0.5 * math.log(2.0),
             "unique_verlinde_vacuum": "1",
-            "is_nonunitary_mtc": False,
+            "is_non_pseudounitary_ENO": False,
+            "has_negative_d_in_chosen_spherical_structure": False,
             "I_P_antiunitary_example": None,
             "has_isolating_contour": bool(t4["part_4A_kapit_mueller_2512_11084"]["interacting_torus_4x4_kappa_c"] > 0.0),
             "fractional_topological_order": True,
@@ -186,12 +194,15 @@ def main() -> None:
     ]
     require(strong_candidates == ["C7_doubled_yang_lee_DYL"], f"Unexpected strong candidates: {strong_candidates}")
 
-    # 2. Prove quantitatively that I_NU and rho_FP separate C7 from C1 (trivial) AND all unitary orders (C2,C3,C5,C6)
-    unitary_with_mtc = [c for c in classes if c["I_NU"] is not None and not c["nonunitary_mtc_obstruction"]]
+    # 2. Verify ENO pseudo-unitarity ratio rho_FP separates C7 from C1 (trivial) AND all unitary orders (C2,C3,C5,C6),
+    #    while noting I_NU fails on the non-positive spherical semion counterexample (rho_FP = 1, I_NU = 1).
+    sem_neg = mtcs["semion_nonunitary_spherical"]
+    require(sem_neg["I_NU"] == 1.0 and abs(sem_neg["rho_FP"] - 1.0) < 1e-12, "spherical semion counterexample mismatch")
+    unitary_with_mtc = [c for c in classes if c["rho_FP"] is not None and not c["nonunitary_mtc_obstruction"]]
     for c in unitary_with_mtc:
-        require(c["I_NU"] == 0.0 and abs(c["rho_FP"] - 1.0) < 1e-12, f"Unitary class {c['id']} has nonzero nonunitarity")
+        require(abs(c["rho_FP"] - 1.0) < 1e-12, f"Unitary class {c['id']} has rho_FP != 1")
     c7 = next(c for c in classes if c["id"] == "C7_doubled_yang_lee_DYL")
-    require(c7["I_NU"] == 1.0 and c7["rho_FP"] < 0.2 and c7["gsd_torus"] == 4, "C7 invariant mismatch")
+    require(c7["rho_FP"] < 0.2 and c7["gsd_torus"] == 4, "C7 invariant mismatch")
 
     # 3. None of the 7 classes yet closes the FULL PC-2241 question (generic Q-breaking 2D TD stability of DYL remains open)
     require(not any(c["satisfies_all_PC2241_criteria"] for c in classes), "Honest scoping violated")
@@ -204,15 +215,16 @@ def main() -> None:
         "strong_nonunitary_gapped_candidates": strong_candidates,
         "invariant_separation_summary": {
             "I_P_trivial_counterexample_nq4": pcr_ip_4,
-            "I_NU_all_unitary_classes": 0.0,
-            "I_NU_DYL": c7["I_NU"],
+            "I_NU_semion_d_minus1_counterexample": sem_neg["I_NU"],
+            "rho_FP_semion_d_minus1_counterexample": sem_neg["rho_FP"],
+            "I_NU_diagnostic_note": "I_NU depends on spherical structure and is NOT a unitarizability obstruction; use ENO pseudo-unitarity ratio rho_FP = dim(C)/FPdim(C) (arXiv:math/0203060v11, Sec. 8.4).",
             "rho_FP_all_unitary_classes": 1.0,
             "rho_FP_DYL": c7["rho_FP"],
             "F_YL_min_unitarity_defect_frob": t1["F_symbol_nonunitarity_bound"]["min_frob_norm_arb80"],
             "DYL_bio_vs_right_TQO1_ratio": hp_22["dyl_right_only_TQO1_defect"] / max(hp_22["dyl_biorthogonal_TQO1_defect"], 1e-18),
             "DYL_bio_vs_HdagH_TQO1_ratio": hp_22["TQO1_defect"] / max(hp_22["dyl_biorthogonal_TQO1_defect"], 1e-18),
         },
-        "overall_PC2241_status": "OPEN (partial result delivered: exact non-unitary invariant + DYL lattice/Krein/TQO-1 + Q-breaking 1D exact theorem & 2D finite-size ED + 2512.11084/2007.04329 independent audits)",
+        "overall_PC2241_status": "OPEN (partial result delivered: ENO rho_FP + Yang-Lee Frobenius corollary + DYL torus/Krein/TQO-1 reproduction + single-line 1D JW theorem & finite-size 2D toric-code ED + 2512.11084/2007.04329 audits)",
     }
 
     out_path = root / "data" / "results_t5.json"
