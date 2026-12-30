@@ -1,0 +1,181 @@
+{
+  "classes": [
+    {
+      "I_NU": 0.0,
+      "I_P_antiunitary_example": 0.0,
+      "Q_breaking_2d_stability_status": "trivial_gapped_product",
+      "Re_S_top_minus_ln_D": -0.0,
+      "fractional_topological_order": false,
+      "gsd_torus": 1,
+      "has_isolating_contour": true,
+      "id": "C1_trivial_product",
+      "is_nonunitary_mtc": false,
+      "label": "Trivial product H = i sum Z_j (PCR-3061 counterexample)",
+      "min_quantum_dim": 1.0,
+      "non_hermitian_spectral_obstruction": true,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": 1.0,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "PCR-3061",
+        "1812.09133"
+      ],
+      "unique_verlinde_vacuum": "1"
+    },
+    {
+      "I_NU": 0.0,
+      "I_P_antiunitary_example": 4.0,
+      "Q_breaking_2d_stability_status": "proven_BHM_1001.0344",
+      "Re_S_top_minus_ln_D": -0.6931471805599453,
+      "fractional_topological_order": true,
+      "gsd_torus": 4,
+      "has_isolating_contour": true,
+      "id": "C2_hermitian_toric_code",
+      "is_nonunitary_mtc": false,
+      "label": "Hermitian Z_2 toric code (BHM 2010)",
+      "min_quantum_dim": 1.0,
+      "non_hermitian_spectral_obstruction": false,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": 1.0,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "1001.0344"
+      ],
+      "unique_verlinde_vacuum": null
+    },
+    {
+      "I_NU": 0.0,
+      "I_P_antiunitary_example": 0.0,
+      "Q_breaking_2d_stability_status": "1D_dual_slice_proven_2D_ED_window_mixed_2D_open",
+      "Re_S_top_minus_ln_D": -0.6931471805599453,
+      "fractional_topological_order": true,
+      "gsd_torus": 4,
+      "has_isolating_contour": true,
+      "id": "C3_nonherm_toric_code",
+      "is_nonunitary_mtc": false,
+      "label": "Non-Hermitian Z_2 toric code (PCR-3061; Guo et al.; Shackleton-Scheurer)",
+      "min_quantum_dim": 1.0,
+      "non_hermitian_spectral_obstruction": true,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": 1.0,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "PCR-3061",
+        "1907.06699",
+        "2001.04209",
+        "2005.09668"
+      ],
+      "unique_verlinde_vacuum": null
+    },
+    {
+      "I_NU": null,
+      "I_P_antiunitary_example": null,
+      "Q_breaking_2d_stability_status": "EP_pair_topologically_stable_but_gapless",
+      "Re_S_top_minus_ln_D": null,
+      "fractional_topological_order": true,
+      "gsd_torus": null,
+      "has_isolating_contour": false,
+      "id": "C4_exceptional_kitaev",
+      "is_nonunitary_mtc": false,
+      "label": "Exceptional Kitaev spin liquid (Yang-Morampudi-Bergholtz 2021)",
+      "min_quantum_dim": null,
+      "non_hermitian_spectral_obstruction": true,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": null,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "2007.04329"
+      ],
+      "unique_verlinde_vacuum": null
+    },
+    {
+      "I_NU": 0.0,
+      "I_P_antiunitary_example": null,
+      "Q_breaking_2d_stability_status": "numerically_gapped_Hermitian_realizable_order",
+      "Re_S_top_minus_ln_D": -0.5493061443340548,
+      "fractional_topological_order": true,
+      "gsd_torus": 3,
+      "has_isolating_contour": true,
+      "id": "C5_dissipative_zeno_fqh",
+      "is_nonunitary_mtc": false,
+      "label": "Dissipative / Zeno FQH nu=1/3 (Yoshida-Kudo-Katsura-Hatsugai)",
+      "min_quantum_dim": 1.0,
+      "non_hermitian_spectral_obstruction": false,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": 1.0,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "1907.07596",
+        "2005.12635"
+      ],
+      "unique_verlinde_vacuum": null
+    },
+    {
+      "I_NU": 0.0,
+      "I_P_antiunitary_example": null,
+      "Q_breaking_2d_stability_status": "torus_finite_kappa_c_transition_below_kappa_0",
+      "Re_S_top_minus_ln_D": -0.34657359027997264,
+      "fractional_topological_order": true,
+      "gsd_torus": 2,
+      "has_isolating_contour": true,
+      "id": "C6_skin_laughlin_km",
+      "is_nonunitary_mtc": false,
+      "kappa_c_torus_4x4": 0.5980652999877929,
+      "label": "Generalized ideal Chern band / skin-Laughlin nu=1/2 (Wang et al. 2026)",
+      "max_Im_Omega_k06": 0.19369997476936007,
+      "min_quantum_dim": 1.0,
+      "non_hermitian_spectral_obstruction": true,
+      "nonunitary_mtc_obstruction": false,
+      "rho_FP": 1.0,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "2512.11084"
+      ],
+      "unique_verlinde_vacuum": "1"
+    },
+    {
+      "I_NU": 1.0,
+      "I_P_antiunitary_example": null,
+      "Q_breaking_2d_stability_status": "OPEN_in_2D_thermodynamic_limit_(finite_2x2_and_2x3_tested)",
+      "Re_S_top_minus_ln_D": -0.32350713115744684,
+      "dyl_bio_TQO1_defect": 9.027972433774777e-14,
+      "dyl_right_only_TQO1_defect": 0.013299811055235108,
+      "fractional_topological_order": true,
+      "gsd_torus": 4,
+      "has_isolating_contour": true,
+      "herm_parent_TQO1_defect": 0.013299811055240675,
+      "id": "C7_doubled_yang_lee_DYL",
+      "is_nonunitary_mtc": true,
+      "label": "Non-Hermitian doubled Yang-Lee (DYL) string-net (Freedman et al.; Chen et al.)",
+      "lattice_2x2_GSD": 4,
+      "lattice_2x3_GSD": 4,
+      "min_quantum_dim": -0.6180339887498949,
+      "non_hermitian_spectral_obstruction": true,
+      "nonunitary_mtc_obstruction": true,
+      "rho_FP": 0.14589803375031546,
+      "satisfies_all_PC2241_criteria": false,
+      "source_ids": [
+        "1106.3267",
+        "1902.11241",
+        "2108.05730"
+      ],
+      "unique_verlinde_vacuum": "(1,1)"
+    }
+  ],
+  "invariant_separation_summary": {
+    "DYL_bio_vs_HdagH_TQO1_ratio": 147317807545.40646,
+    "DYL_bio_vs_right_TQO1_ratio": 147317807545.34482,
+    "F_YL_min_unitarity_defect_frob": "7.40491834728766447840395971706",
+    "I_NU_DYL": 1.0,
+    "I_NU_all_unitary_classes": 0.0,
+    "I_P_trivial_counterexample_nq4": 0.0,
+    "rho_FP_DYL": 0.14589803375031546,
+    "rho_FP_all_unitary_classes": 1.0
+  },
+  "overall_PC2241_status": "OPEN (partial result delivered: exact non-unitary invariant + DYL lattice/Krein/TQO-1 + Q-breaking 1D exact theorem & 2D finite-size ED + 2512.11084/2007.04329 independent audits)",
+  "strong_nonunitary_gapped_candidates": [
+    "C7_doubled_yang_lee_DYL"
+  ],
+  "theorem": "T5",
+  "title": "Unified 7-class diagnostic atlas comparing PC-2241 candidate mechanisms against all problem criteria"
+}

@@ -1,0 +1,265 @@
+{
+  "checked_by_calculation": [
+    {
+      "abs_diff": 2.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 6.0,
+      "flagged": true,
+      "id": "AUD-01",
+      "location": "p. 2, Eq. (4) [PNG inspected]",
+      "note": "FLAGGED typographical error in printed Eq. (4): the last two F-symbols repeat subscript d instead of e and f (the formula itself works correctly with distinct a,b,c,d,e,f as verified in T2).",
+      "printed_claim": "Distinct outer-leg subscripts on the 6 plaquette F-symbols (printed F_a, F_b, F_c, F_d, F_d, F_d -> count of distinct subscripts = 4 vs required 6)",
+      "printed_value": 4.0,
+      "rel_diff": 0.5,
+      "source": "arXiv:1106.3267 (Freedman et al., PRB 85, 045414 (2012))",
+      "status": "flagged",
+      "tol_abs": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 7.404918347287665,
+      "flagged": false,
+      "id": "AUD-02",
+      "location": "p. 3, Eq. (8)",
+      "note": "Exact match: no gauge choice c != 0 makes F_YL unitary (sharp lower bound 2*sqrt(2)*phi^2 attained at |c|=1).",
+      "printed_claim": "min ||F_YL(c)^dag F_YL(c) - I||_F over all gauges c != 0 is strictly positive (2*sqrt(2)*phi^2 = 7.404918...)",
+      "printed_value": 7.404918347287665,
+      "rel_diff": 0.0,
+      "source": "arXiv:1106.3267 (Freedman et al., PRB 85, 045414 (2012))",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-10
+    },
+    {
+      "abs_diff": 4.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 5.0,
+      "flagged": true,
+      "id": "AUD-03",
+      "location": "p. 6, Appendix (su(2)_k fusion rule)",
+      "note": "FLAGGED inequality-direction typo in printed su(2)_k fusion rule (a+b+c >= k excludes the vacuum triple (0,0,0) and (0,1,1); true truncation rule is a+b+c <= k, giving 5 admissible triples instead of 1).",
+      "printed_claim": "Count of integer-spin su(2)_3 admissible triples with a+b+c >= 3 vs true fusion count (a+b+c <= k, including vacuum triple (0,0,0) and (0,1,1))",
+      "printed_value": 1.0,
+      "rel_diff": 4.0,
+      "source": "arXiv:2108.05730v3 (Chen, Lao, Yu, Hung, PRD 105, 065009 (2022))",
+      "status": "flagged",
+      "tol_abs": 0.0
+    },
+    {
+      "abs_diff": 0.2,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 0.2,
+      "flagged": true,
+      "id": "AUD-04",
+      "location": "2108.05730 p. 4 Eq. (15) vs 1902.11241 p. 1",
+      "note": "FLAGGED factor-of-2 convention/typo: Galois conjugate of Fib (h_tau=2/5, theta=e^{4pi i/5}) yields theta_YL = e^{8pi i/5} = e^{-2pi i/5} (conformal weight h=-1/5, matching 1902.11241); Eq. (15) prints +/-2/5 (which equals Delta=2h or uses theta=e^{i*pi*h}, while their P_2/P_3 in Eq. (8) correctly display e^{+/-2pi i/5}).",
+      "printed_claim": "Topological spin exponent h in theta = exp(2*pi*i*h): 2108.05730 prints |h_2|=|h_3|=2/5 while 1902.11241 & Galois sigma(theta_Fib=e^{4pi i/5})=e^{-2pi i/5} give |h|=1/5 (factor of 2 difference if interpreted as conformal weight h rather than scaling dimension Delta=2h)",
+      "printed_value": 0.4,
+      "rel_diff": 0.5,
+      "source": "arXiv:2108.05730v3 vs arXiv:1902.11241",
+      "status": "flagged",
+      "tol_abs": 1e-06
+    },
+    {
+      "abs_diff": 1.6653345369377348e-16,
+      "audit_type": "checked_by_calculation",
+      "computed_value": -0.3235071311574469,
+      "flagged": false,
+      "id": "AUD-05",
+      "location": "p. 5, Eq. (21)",
+      "note": "Exact match: Re[S_top] = -ln(1 + phi^{-2}) = -0.3235081938... (shifted by +2 ln(phi) = +0.96242365... relative to DFib).",
+      "printed_claim": "Real part of doubled Yang-Lee biorthogonal TEE intercept Re[S_top] = -ln(D_YL^2) = -ln((5-sqrt(5))/2)",
+      "printed_value": -0.3235071311574467,
+      "rel_diff": 5.147752171581152e-16,
+      "source": "arXiv:2108.05730v3 (Chen, Lao, Yu, Hung, 2022)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-10
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 112.0,
+      "flagged": false,
+      "id": "AUD-06",
+      "location": "p. 3, Fig. 3(c) [PNG inspected]",
+      "note": "Exact integer match: (12/3)*C(8,2) = 112 verified by brute-force circular (1,2)-admissible enumeration.",
+      "printed_claim": "Number of particle-entanglement-spectrum levels below gap for Lx=6, Ly=4, phi=1/2, nu=1/2, n_b=6, n_A=3 is 112",
+      "printed_value": 112.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2512.11084v2 (Wang et al., May 2026)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 0.0
+    },
+    {
+      "abs_diff": 0.00193470001220708,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 0.5980652999877929,
+      "flagged": false,
+      "id": "AUD-07",
+      "location": "p. 4, Fig. 4(a) [PNG inspected]",
+      "note": "Independent interacting biorthogonal ED (Fock dim=330) matches visually inspected Fig. 4(a) Lx=4, Ly=4 transition point.",
+      "printed_claim": "Single-band-projected critical non-Hermiticity kappa_c at Lx=4, Ly=4, phi=1/2, nu=1/2 reads ~0.60 on Fig. 4(a) (vs single-particle kappa_0 ~ 2.0)",
+      "printed_value": 0.6,
+      "rel_diff": 0.0032245000203451335,
+      "source": "arXiv:2512.11084v2 (Wang et al., May 2026)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 0.03
+    },
+    {
+      "abs_diff": 1.1102230246251565e-16,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 1.1102230246251565e-16,
+      "flagged": false,
+      "id": "AUD-08",
+      "location": "p. 2-3, Eqs. (3)-(4) & Fig. 2 [PNG inspected]",
+      "note": "Verified to finite-difference precision for both real and imaginary parts, with quantized |C^{LR}| = 1 (C^{LR} = -1 in CCW MBZ plaquette orientation).",
+      "printed_claim": "max |Tr(g^{LR}) - Omega_{xy}^{LR}| at kappa=0.6, phi=1/2 vanishes identically across the MBZ",
+      "printed_value": 0.0,
+      "rel_diff": 0.11102230246251564,
+      "source": "arXiv:2512.11084v2 (Wang et al., May 2026)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-06
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 4.0,
+      "flagged": false,
+      "id": "AUD-09",
+      "location": "p. 1-2, Fig. 1 & Eq. (5) [PNG inspected]",
+      "note": "Exact 80-dps Arb solution confirms 4 EPs with square-root dispersion exponent 0.5000 and bulk Fermi arc.",
+      "printed_claim": "Number of emergent exceptional points splitting the 2 Kitaev Dirac points at G=(2, 1, 2.5 e^{i*pi/3}) is 4",
+      "printed_value": 4.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2007.04329v2 (Yang, Morampudi, Bergholtz, PRL 126, 077201 (2021))",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 0.0,
+      "flagged": false,
+      "id": "AUD-10",
+      "location": "Result limitation 1 & reviewer feedback",
+      "note": "Reproduced exactly for n_q = 1, 2, 4: I(P) = 0 with GSD = 1.",
+      "printed_claim": "Trivial product model H = i sum Z_j with Theta = (prod X_j) K gives I(P) = Tr(P Theta P Theta^{-1}) = 0 (proving I(P) does not diagnose topological order)",
+      "printed_value": 0.0,
+      "rel_diff": 0.0,
+      "source": "OpenRSI Physics Commons issue #3061 (PCR-3061, Qingyun Qian)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 1e-12
+    },
+    {
+      "abs_diff": 0.0,
+      "audit_type": "checked_by_calculation",
+      "computed_value": 4.0,
+      "flagged": false,
+      "id": "AUD-11",
+      "location": "p. 3, Sec. II-B (torus GSD and real spectrum)",
+      "note": "Verified on 2x2 (Arb80 + dense, dim=175) and 2x3 (sparse, dim=2250) simple-hexagon tori.",
+      "printed_claim": "GSD of non-Hermitian DYL Levin-Wen string-net on a torus equals 4 with strictly real eigenvalues",
+      "printed_value": 4.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2108.05730v3 (Chen, Lao, Yu, Hung, 2022)",
+      "status": "agrees_within_tolerance",
+      "tol_abs": 0.0
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-01",
+      "role": "Card source 1: review of exceptional topology, point/line gaps, and NHSE.",
+      "source": "arXiv:1912.10048 (Bergholtz, Budich, Kunst, RMP 93, 015005 (2021))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-02",
+      "role": "38-fold non-Hermitian symmetry classification; line-gap vs point-gap topology and antiunitary/PT obstructions.",
+      "source": "arXiv:1812.09133 (Kawabata, Shiozaki, Ueda, Sato, PRX 9, 041015 (2019))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-03",
+      "role": "Hermitian topological quantum order stability theorem (TQO-1, TQO-2).",
+      "source": "arXiv:1001.0344 (Bravyi, Hastings, Michalakis, JMP 51, 093512 (2010))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-04",
+      "role": "Non-Hermitian FQH nu=1/3 via two-body loss / quantum Zeno effect (C_tot = 1, Hermitian-realizable order).",
+      "source": "arXiv:1907.07596 (Yoshida, Kudo, Hatsugai, Sci. Rep. 9, 16895 (2019))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-05",
+      "role": "Full Liouvillian pseudo-spin Chern number for dissipative FQH states.",
+      "source": "arXiv:2005.12635 (Yoshida, Kudo, Katsura, Hatsugai, PRR 2, 033428 (2020))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-06",
+      "role": "Non-Hermitian dynamic strings and anomalous degeneracy in PT-symmetric Wen-plaquette/toric code.",
+      "source": "arXiv:1907.06699 (Guo, Wang, Wang, Kou, PRB 101, 144439 (2020))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-07",
+      "role": "Non-Hermitian avalanche effect under local state-selective dissipation on Z_2 topological order.",
+      "source": "arXiv:2001.04209 (Guo, Wang, Kou, 2020)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-08",
+      "role": "Geometric/algebraic PT-symmetry protection criteria in non-Hermitian toric code and fracton models.",
+      "source": "arXiv:2005.09668 (Shackleton & Scheurer, PRR 2, 033022 (2020))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-09",
+      "role": "Many-body point-gap topology in 1D (interacting Hatano-Nelson, U(1) flux spectral winding).",
+      "source": "arXiv:2202.02548 (Kawabata, Shiozaki, Ryu, PRB 105, 165137 (2022))"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-10",
+      "role": "Topologically protected negative biorthogonal entanglement entropy in free-fermion systems (nHCSC).",
+      "source": "arXiv:2403.03259 (Xue & Lee, 2024)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-11",
+      "role": "Anyon-induced 1D non-Hermitian point-gap topology under programmed dissipation.",
+      "source": "arXiv:2607.06934 (Wang, Ding, Li, Jul 2026)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-12",
+      "role": "Microscopic models of interacting Yang-Lee anyons (1D chain foundation).",
+      "source": "arXiv:1012.1337 (Ardonne et al., 2011)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-13",
+      "role": "Engineering Yang-Lee anyons via dissipative Majorana bound states.",
+      "source": "arXiv:2208.01803 (2022)"
+    },
+    {
+      "audit_type": "manual_reading_only",
+      "id": "MAN-14",
+      "role": "Unitary string-net anyon condensation framework (background contrast; distinct from Galois-conjugate non-unitary DYL).",
+      "source": "arXiv:2409.05852v2 (Zhao & Wan, Sep 2024)"
+    }
+  ],
+  "summary": {
+    "flagged_ids": [
+      "AUD-01",
+      "AUD-03",
+      "AUD-04"
+    ],
+    "total_checked_by_calculation": 11,
+    "total_flagged": 3,
+    "total_manual_reading_only": 14
+  }
+}

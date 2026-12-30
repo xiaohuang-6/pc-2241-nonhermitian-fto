@@ -1,0 +1,1468 @@
+{
+  "F_symbol_nonunitarity_bound": {
+    "min_frob_norm_arb80": "7.40491834728766447840395971706",
+    "min_frob_norm_exact": "sqrt(10) + 3*sqrt(2)",
+    "min_frob_norm_sq_exact": "12*sqrt(5) + 28",
+    "minimizer_condition": "|c| = 1 (arg(c) unconstrained; complex symmetric orthogonal at c = 1)",
+    "second_derivative_at_r1": 48.3606797749979,
+    "theta_independent": true
+  },
+  "biorthogonal_tee_scaling": {
+    "DFib_Re_intercept": -1.285930781276651,
+    "DFib_Re_slope": 0.9377226335058504,
+    "DFib_cuts": [
+      {
+        "Im_S": 0.0,
+        "Re_S": 0.5895144857350482,
+        "n_legs": 2,
+        "norm_sum_err": 1.0542197943230523e-81
+      },
+      {
+        "Im_S": 0.0,
+        "Re_S": 1.527237119240899,
+        "n_legs": 3,
+        "norm_sum_err": 1.0542197943230523e-81
+      },
+      {
+        "Im_S": 0.0,
+        "Re_S": 2.46495975274675,
+        "n_legs": 4,
+        "norm_sum_err": 5.271098971615262e-81
+      },
+      {
+        "Im_S": 0.0,
+        "Re_S": 3.402682386252601,
+        "n_legs": 5,
+        "norm_sum_err": 8.433758354584419e-81
+      },
+      {
+        "Im_S": 0.0,
+        "Re_S": 4.340405019758451,
+        "n_legs": 6,
+        "norm_sum_err": 9.48797814890747e-81
+      }
+    ],
+    "DFib_expected_minus_ln_D": -1.2859307812766536,
+    "DYL_Im_intercept": -1.7763568394002505e-15,
+    "DYL_Im_slope": -0.8683148536908236,
+    "DYL_Im_slope_exact": -0.8683148536908238,
+    "DYL_Re_intercept": -0.3235071311574469,
+    "DYL_Re_slope": 0.4565108084462475,
+    "DYL_cuts": [
+      {
+        "Im_S": -1.736629707381648,
+        "Re_S": 0.5895144857350482,
+        "n_legs": 2,
+        "norm_sum_err": 0.0
+      },
+      {
+        "Im_S": -2.6049445610724717,
+        "Re_S": 1.0460252941812955,
+        "n_legs": 3,
+        "norm_sum_err": 1.0542197943230523e-81
+      },
+      {
+        "Im_S": -3.473259414763296,
+        "Re_S": 1.502536102627543,
+        "n_legs": 4,
+        "norm_sum_err": 0.0
+      },
+      {
+        "Im_S": -4.34157426845412,
+        "Re_S": 1.9590469110737905,
+        "n_legs": 5,
+        "norm_sum_err": 9.48797814890747e-81
+      },
+      {
+        "Im_S": -5.2098891221449435,
+        "Re_S": 2.415557719520038,
+        "n_legs": 6,
+        "norm_sum_err": 7.379538560261366e-81
+      }
+    ],
+    "DYL_expected_minus_ln_D": -0.3235071311574467,
+    "DYL_minus_DFib_gamma_gap": -0.962423650119204,
+    "expected_half_ln_rho_FP": -0.9624236501192068
+  },
+  "galois_Qsqrt5": {
+    "D_Fib_sq_arb80": "3.61803398874989484820458683437",
+    "D_YL_sq_arb80": "1.38196601125010515179541316563",
+    "d_tau_YL_arb80": "-0.618033988749894848204586834366",
+    "norm_D_sq_product_arb80": "5.00000000000000000000000000000",
+    "pentagon_Fib_err": 1.2938158758247024e-172,
+    "pentagon_YL_err": 5.17526350329881e-172,
+    "phi_arb80": "1.61803398874989484820458683437"
+  },
+  "mtcs": {
+    "chiral_Fib": {
+      "D_squared": 3.618033988749895,
+      "D_squared_exact": "sqrt(5)/2 + 5/2",
+      "FPdim": 3.618033988749895,
+      "FPdim_exact": "sqrt(5)/2 + 5/2",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -0.6429653906383268,
+      "ST3_err": 1.1102230246251565e-16,
+      "S_matrix_0_row_signs": [
+        1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 2.220446049250313e-16,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [
+        "1"
+      ],
+      "chiral_central_charge_mod8": 2.8,
+      "fp_dimensions": [
+        1.0,
+        1.618033988749895
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "1",
+        "tau"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -0.6429653906383268,
+      "name": "chiral_Fib",
+      "quantum_dimensions": [
+        1.0,
+        1.618033988749895
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1/2 + sqrt(5)/2"
+      ],
+      "rank_gsd_torus": 2,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 2,
+      "unique_verlinde_vacuum": "1",
+      "valid_verlinde_vacua": [
+        "1"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "tau": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        }
+      }
+    },
+    "chiral_YL": {
+      "D_squared": 1.381966011250105,
+      "D_squared_exact": "5/2 - sqrt(5)/2",
+      "FPdim": 3.618033988749895,
+      "FPdim_exact": "sqrt(5)/2 + 5/2",
+      "I_NU": 1.0,
+      "I_NU_exact": "1",
+      "Re_S_top_minus_ln_D": -0.1617535655787234,
+      "ST3_err": 5.551115123125783e-17,
+      "S_matrix_0_row_signs": [
+        1,
+        -1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 2.220446049250313e-16,
+      "T_unitarity_err": 1.1102230246251565e-16,
+      "all_positive_S_rows": [],
+      "chiral_central_charge_mod8": -0.4,
+      "fp_dimensions": [
+        1.0,
+        1.618033988749895
+      ],
+      "is_nonunitary_mtc": true,
+      "labels": [
+        "1",
+        "tau"
+      ],
+      "min_quantum_dim": -0.6180339887498949,
+      "minus_ln_sqrt_FPdim": -0.6429653906383268,
+      "name": "chiral_YL",
+      "quantum_dimensions": [
+        1.0,
+        -0.6180339887498949
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1/2 - sqrt(5)/2"
+      ],
+      "rank_gsd_torus": 2,
+      "rho_FP": 0.38196601125010515,
+      "rho_FP_exact": "3/2 - sqrt(5)/2",
+      "sigma_vac": 0,
+      "unique_verlinde_vacuum": "1",
+      "valid_verlinde_vacua": [
+        "1"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "tau": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        }
+      }
+    },
+    "doubled_Fib_DFib": {
+      "D_squared": 13.090169943749475,
+      "D_squared_exact": "5*sqrt(5)/2 + 15/2",
+      "FPdim": 13.090169943749475,
+      "FPdim_exact": "5*sqrt(5)/2 + 15/2",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -1.2859307812766536,
+      "ST3_err": 1.6184142622847344e-16,
+      "S_matrix_0_row_signs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 2.220446049250313e-16,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [
+        "(1,1)"
+      ],
+      "chiral_central_charge_mod8": 0.0,
+      "fp_dimensions": [
+        1.0,
+        1.618033988749895,
+        1.618033988749895,
+        2.618033988749895
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "(1,1)",
+        "(1,taubar)",
+        "(tau,1)",
+        "(tau,taubar)"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -1.2859307812766536,
+      "name": "doubled_Fib_DFib",
+      "quantum_dimensions": [
+        1.0,
+        1.618033988749895,
+        1.618033988749895,
+        2.618033988749895
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1/2 + sqrt(5)/2",
+        "1/2 + sqrt(5)/2",
+        "sqrt(5)/2 + 3/2"
+      ],
+      "rank_gsd_torus": 4,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 4,
+      "unique_verlinde_vacuum": "(1,1)",
+      "valid_verlinde_vacua": [
+        "(1,1)"
+      ],
+      "verlinde_all_candidates": {
+        "(1,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "(1,taubar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        },
+        "(tau,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        },
+        "(tau,taubar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        }
+      }
+    },
+    "doubled_YL_DYL": {
+      "D_squared": 1.909830056250526,
+      "D_squared_exact": "15/2 - 5*sqrt(5)/2",
+      "FPdim": 13.090169943749475,
+      "FPdim_exact": "5*sqrt(5)/2 + 15/2",
+      "I_NU": 1.0,
+      "I_NU_exact": "1",
+      "Re_S_top_minus_ln_D": -0.32350713115744684,
+      "ST3_err": 1.5218182408308987e-16,
+      "S_matrix_0_row_signs": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 2.220446049250313e-16,
+      "T_unitarity_err": 1.1102230246251565e-16,
+      "all_positive_S_rows": [
+        "(tau,taubar)"
+      ],
+      "chiral_central_charge_mod8": 0.0,
+      "fp_dimensions": [
+        1.0,
+        1.618033988749895,
+        1.618033988749895,
+        2.618033988749895
+      ],
+      "is_nonunitary_mtc": true,
+      "labels": [
+        "(1,1)",
+        "(1,taubar)",
+        "(tau,1)",
+        "(tau,taubar)"
+      ],
+      "min_quantum_dim": -0.6180339887498949,
+      "minus_ln_sqrt_FPdim": -1.2859307812766536,
+      "name": "doubled_YL_DYL",
+      "quantum_dimensions": [
+        1.0,
+        -0.6180339887498949,
+        -0.6180339887498949,
+        0.38196601125010515
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1/2 - sqrt(5)/2",
+        "1/2 - sqrt(5)/2",
+        "3/2 - sqrt(5)/2"
+      ],
+      "rank_gsd_torus": 4,
+      "rho_FP": 0.14589803375031546,
+      "rho_FP_exact": "7/2 - 3*sqrt(5)/2",
+      "sigma_vac": 0,
+      "unique_verlinde_vacuum": "(1,1)",
+      "valid_verlinde_vacua": [
+        "(1,1)"
+      ],
+      "verlinde_all_candidates": {
+        "(1,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "(1,taubar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        },
+        "(tau,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        },
+        "(tau,taubar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": false,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": -1,
+          "valid_verlinde_vacuum": false
+        }
+      }
+    },
+    "doubled_semion": {
+      "D_squared": 4.0,
+      "D_squared_exact": "4",
+      "FPdim": 4.0,
+      "FPdim_exact": "4",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -0.6931471805599453,
+      "ST3_err": 0.0,
+      "S_matrix_0_row_signs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 0.0,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [
+        "(1,1)"
+      ],
+      "chiral_central_charge_mod8": 0.0,
+      "fp_dimensions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "(1,1)",
+        "(1,sbar)",
+        "(s,1)",
+        "(s,sbar)"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -0.6931471805599453,
+      "name": "doubled_semion",
+      "quantum_dimensions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "rank_gsd_torus": 4,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 4,
+      "unique_verlinde_vacuum": null,
+      "valid_verlinde_vacua": [
+        "(1,1)",
+        "(1,sbar)",
+        "(s,1)",
+        "(s,sbar)"
+      ],
+      "verlinde_all_candidates": {
+        "(1,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "(1,sbar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "(s,1)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "(s,sbar)": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        }
+      }
+    },
+    "laughlin_1_3": {
+      "D_squared": 3.0,
+      "D_squared_exact": "3",
+      "FPdim": 3.0,
+      "FPdim_exact": "3",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -0.5493061443340548,
+      "ST3_err": 1.7197777709439619e-16,
+      "S_matrix_0_row_signs": [
+        1,
+        1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 5.551115123125783e-17,
+      "T_unitarity_err": 1.1102230246251565e-16,
+      "all_positive_S_rows": [
+        "1"
+      ],
+      "chiral_central_charge_mod8": 2.0,
+      "fp_dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "1",
+        "a",
+        "a^2"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -0.5493061443340549,
+      "name": "laughlin_1_3",
+      "quantum_dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1",
+        "1"
+      ],
+      "rank_gsd_torus": 3,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 3,
+      "unique_verlinde_vacuum": null,
+      "valid_verlinde_vacua": [
+        "1",
+        "a",
+        "a^2"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "a": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "a^2": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        }
+      }
+    },
+    "toric_code_DZ2": {
+      "D_squared": 4.0,
+      "D_squared_exact": "4",
+      "FPdim": 4.0,
+      "FPdim_exact": "4",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -0.6931471805599453,
+      "ST3_err": 0.0,
+      "S_matrix_0_row_signs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 0.0,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [
+        "1"
+      ],
+      "chiral_central_charge_mod8": 0.0,
+      "fp_dimensions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "1",
+        "e",
+        "m",
+        "f"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -0.6931471805599453,
+      "name": "toric_code_DZ2",
+      "quantum_dimensions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quantum_dimensions_exact": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "rank_gsd_torus": 4,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 4,
+      "unique_verlinde_vacuum": null,
+      "valid_verlinde_vacua": [
+        "1",
+        "e",
+        "m",
+        "f"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "e": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "f": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        },
+        "m": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 0,
+          "valid_verlinde_vacuum": true
+        }
+      }
+    },
+    "trivial": {
+      "D_squared": 1.0,
+      "D_squared_exact": "1",
+      "FPdim": 1.0,
+      "FPdim_exact": "1",
+      "I_NU": 0.0,
+      "I_NU_exact": "0",
+      "Re_S_top_minus_ln_D": -0.0,
+      "ST3_err": 0.0,
+      "S_matrix_0_row_signs": [
+        1
+      ],
+      "S_sym_err": 0.0,
+      "S_unitarity_err": 0.0,
+      "T_unitarity_err": 0.0,
+      "all_positive_S_rows": [
+        "1"
+      ],
+      "chiral_central_charge_mod8": 0.0,
+      "fp_dimensions": [
+        1.0
+      ],
+      "is_nonunitary_mtc": false,
+      "labels": [
+        "1"
+      ],
+      "min_quantum_dim": 1.0,
+      "minus_ln_sqrt_FPdim": -0.0,
+      "name": "trivial",
+      "quantum_dimensions": [
+        1.0
+      ],
+      "quantum_dimensions_exact": [
+        "1"
+      ],
+      "rank_gsd_torus": 1,
+      "rho_FP": 1.0,
+      "rho_FP_exact": "1",
+      "sigma_vac": 1,
+      "unique_verlinde_vacuum": "1",
+      "valid_verlinde_vacua": [
+        "1"
+      ],
+      "verlinde_all_candidates": {
+        "1": {
+          "acts_as_unit": true,
+          "all_integer": true,
+          "all_nonnegative": true,
+          "max_nonint_error": 0.0,
+          "min_integer_entry": 1,
+          "valid_verlinde_vacuum": true
+        }
+      }
+    }
+  },
+  "su2_5_integer_spin_family": [
+    {
+      "chiral": {
+        "D_squared": 9.295896943239773,
+        "D_squared_exact": "(-3*cos(pi/7) - 4*cos(2*pi/7) + 4*cos(3*pi/7) + 5)/(8*sin(pi/14)**2*sin(pi/7)**2)",
+        "FPdim": 9.295896943239773,
+        "FPdim_exact": "(sin(pi/7)**2 + sin(2*pi/7)**2 + cos(pi/14)**2)/sin(pi/7)**2",
+        "I_NU": 0.0,
+        "I_NU_exact": "0",
+        "Re_S_top_minus_ln_D": -1.114786556953902,
+        "ST3_err": 2.482534153247273e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          1,
+          1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 1.1102230246251565e-16,
+        "all_positive_S_rows": [
+          "0"
+        ],
+        "chiral_central_charge_mod8": 1.142857142857,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383
+        ],
+        "is_nonunitary_mtc": false,
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "min_quantum_dim": 1.0,
+        "minus_ln_sqrt_FPdim": -1.114786556953902,
+        "name": "su2_5_int_g1",
+        "quantum_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "1/(2*sin(pi/14))",
+          "sin(2*pi/7)/sin(pi/7)"
+        ],
+        "rank_gsd_torus": 3,
+        "rho_FP": 1.0,
+        "rho_FP_exact": "(-5 - 4*sin(pi/14) + 4*sin(3*pi/14) + 3*cos(pi/7))/(-5 - 4*cos(3*pi/7) + 4*cos(2*pi/7) + 3*cos(pi/7))",
+        "sigma_vac": 3,
+        "unique_verlinde_vacuum": "0",
+        "valid_verlinde_vacua": [
+          "0"
+        ],
+        "verlinde_all_candidates": {
+          "0": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "1": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "2": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      },
+      "doubled": {
+        "D_squared": 86.41369997933455,
+        "D_squared_exact": "86.4136999793346",
+        "FPdim": 86.41369997933455,
+        "FPdim_exact": "86.4136999793346",
+        "I_NU": 0.0,
+        "I_NU_exact": "0",
+        "Re_S_top_minus_ln_D": -2.229573113907804,
+        "ST3_err": 4.484664109868747e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 1.1102230246251565e-16,
+        "all_positive_S_rows": [
+          "(0,0)"
+        ],
+        "chiral_central_charge_mod8": 0.0,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383,
+          2.246979603717467,
+          5.048917339522306,
+          4.048917339522306,
+          1.8019377358048383,
+          4.048917339522306,
+          3.246979603717467
+        ],
+        "is_nonunitary_mtc": false,
+        "labels": [
+          "(0,0)",
+          "(0,1)",
+          "(0,2)",
+          "(1,0)",
+          "(1,1)",
+          "(1,2)",
+          "(2,0)",
+          "(2,1)",
+          "(2,2)"
+        ],
+        "min_quantum_dim": 1.0,
+        "minus_ln_sqrt_FPdim": -2.229573113907804,
+        "name": "doubled_su2_5_int_g1",
+        "quantum_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383,
+          2.246979603717467,
+          5.048917339522306,
+          4.048917339522306,
+          1.8019377358048383,
+          4.048917339522306,
+          3.246979603717467
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "1/(2*sin(pi/14))",
+          "sin(2*pi/7)/sin(pi/7)",
+          "1/(2*sin(pi/14))",
+          "1/(4*sin(pi/14)**2)",
+          "sin(2*pi/7)/(2*sin(pi/14)*sin(pi/7))",
+          "sin(2*pi/7)/sin(pi/7)",
+          "sin(2*pi/7)/(2*sin(pi/14)*sin(pi/7))",
+          "sin(2*pi/7)**2/sin(pi/7)**2"
+        ],
+        "rank_gsd_torus": 9,
+        "rho_FP": 1.0,
+        "rho_FP_exact": "1",
+        "sigma_vac": 9,
+        "unique_verlinde_vacuum": "(0,0)",
+        "valid_verlinde_vacua": [
+          "(0,0)"
+        ],
+        "verlinde_all_candidates": {
+          "(0,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "(0,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(0,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      }
+    },
+    {
+      "chiral": {
+        "D_squared": 2.862936660457275,
+        "D_squared_exact": "(-cos(2*pi/7) + cos(3*pi/7) + cos(pi/7) + 3)/(cos(3*pi/7) + 1)",
+        "FPdim": 9.295896943239773,
+        "FPdim_exact": "(sin(pi/7)**2 + sin(2*pi/7)**2 + cos(pi/14)**2)/sin(pi/7)**2",
+        "I_NU": 0.6666666666666666,
+        "I_NU_exact": "2/3",
+        "Re_S_top_minus_ln_D": -0.5259239511922221,
+        "ST3_err": 1.5700924586837752e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          1,
+          -1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 0.0,
+        "all_positive_S_rows": [
+          "1"
+        ],
+        "chiral_central_charge_mod8": -1.714285714286,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383
+        ],
+        "is_nonunitary_mtc": true,
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "min_quantum_dim": -1.246979603717467,
+        "minus_ln_sqrt_FPdim": -1.114786556953902,
+        "name": "su2_5_int_g2",
+        "quantum_dimensions": [
+          1.0,
+          0.5549581320873712,
+          -1.246979603717467
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "sin(pi/7)/sin(2*pi/7)",
+          "-cos(pi/14)/sin(2*pi/7)"
+        ],
+        "rank_gsd_torus": 3,
+        "rho_FP": 0.3079785283699041,
+        "rho_FP_exact": "(-cos(2*pi/7) + sin(pi/14) + cos(pi/7) + 3)*sin(pi/7)**2/((sin(pi/14) + 1)*(sin(pi/7)**2 + sin(2*pi/7)**2 + cos(pi/14)**2))",
+        "sigma_vac": 1,
+        "unique_verlinde_vacuum": "0",
+        "valid_verlinde_vacua": [
+          "0"
+        ],
+        "verlinde_all_candidates": {
+          "0": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "1": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "2": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      },
+      "doubled": {
+        "D_squared": 8.196406321790255,
+        "D_squared_exact": "8.19640632179025",
+        "FPdim": 86.41369997933455,
+        "FPdim_exact": "86.4136999793346",
+        "I_NU": 0.8888888888888888,
+        "I_NU_exact": "8/9",
+        "Re_S_top_minus_ln_D": -1.0518479023844443,
+        "ST3_err": 2.43035225205054e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          1,
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 1.1102230246251565e-16,
+        "all_positive_S_rows": [
+          "(1,1)"
+        ],
+        "chiral_central_charge_mod8": 0.0,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383,
+          2.246979603717467,
+          5.048917339522306,
+          4.048917339522306,
+          1.8019377358048383,
+          4.048917339522306,
+          3.246979603717467
+        ],
+        "is_nonunitary_mtc": true,
+        "labels": [
+          "(0,0)",
+          "(0,1)",
+          "(0,2)",
+          "(1,0)",
+          "(1,1)",
+          "(1,2)",
+          "(2,0)",
+          "(2,1)",
+          "(2,2)"
+        ],
+        "min_quantum_dim": -1.246979603717467,
+        "minus_ln_sqrt_FPdim": -2.229573113907804,
+        "name": "doubled_su2_5_int_g2",
+        "quantum_dimensions": [
+          1.0,
+          0.5549581320873712,
+          -1.246979603717467,
+          0.5549581320873712,
+          0.30797852836990414,
+          -0.6920214716300959,
+          -1.246979603717467,
+          -0.6920214716300959,
+          1.554958132087371
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "sin(pi/7)/sin(2*pi/7)",
+          "-cos(pi/14)/sin(2*pi/7)",
+          "sin(pi/7)/sin(2*pi/7)",
+          "sin(pi/7)**2/sin(2*pi/7)**2",
+          "-sin(pi/7)*cos(pi/14)/sin(2*pi/7)**2",
+          "-cos(pi/14)/sin(2*pi/7)",
+          "-sin(pi/7)*cos(pi/14)/sin(2*pi/7)**2",
+          "cos(pi/14)**2/sin(2*pi/7)**2"
+        ],
+        "rank_gsd_torus": 9,
+        "rho_FP": 0.09485077393689181,
+        "rho_FP_exact": "0.0948507739368918",
+        "sigma_vac": 1,
+        "unique_verlinde_vacuum": "(0,0)",
+        "valid_verlinde_vacua": [
+          "(0,0)"
+        ],
+        "verlinde_all_candidates": {
+          "(0,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "(0,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(0,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      }
+    },
+    {
+      "chiral": {
+        "D_squared": 1.8411663963029523,
+        "D_squared_exact": "(-sin(3*pi/14) + sin(pi/14) + cos(pi/7) + 3)/(2*cos(pi/14)**2)",
+        "FPdim": 9.295896943239773,
+        "FPdim_exact": "(sin(pi/7)**2 + sin(2*pi/7)**2 + cos(pi/14)**2)/sin(pi/7)**2",
+        "I_NU": 0.6666666666666666,
+        "I_NU_exact": "2/3",
+        "Re_S_top_minus_ln_D": -0.30519964090918916,
+        "ST3_err": 1.2412670766236366e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          -1,
+          1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 1.1102230246251565e-16,
+        "all_positive_S_rows": [
+          "2"
+        ],
+        "chiral_central_charge_mod8": -0.571428571429,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383
+        ],
+        "is_nonunitary_mtc": true,
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "min_quantum_dim": -0.8019377358048383,
+        "minus_ln_sqrt_FPdim": -1.114786556953902,
+        "name": "su2_5_int_g3",
+        "quantum_dimensions": [
+          1.0,
+          -0.8019377358048383,
+          0.4450418679126288
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "-sin(2*pi/7)/cos(pi/14)",
+          "2*sin(pi/14)"
+        ],
+        "rank_gsd_torus": 3,
+        "rho_FP": 0.19806226419516174,
+        "rho_FP_exact": "(-6*cos(2*pi/7) - sin(5*pi/14) - sin(3*pi/14) - cos(3*pi/7) + sin(pi/14) + cos(pi/7) + 7)/(7*cos(pi/7) + 7)",
+        "sigma_vac": 1,
+        "unique_verlinde_vacuum": "0",
+        "valid_verlinde_vacua": [
+          "0"
+        ],
+        "verlinde_all_candidates": {
+          "0": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "1": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "2": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      },
+      "doubled": {
+        "D_squared": 3.3898936988752,
+        "D_squared_exact": "3.3898936988752",
+        "FPdim": 86.41369997933455,
+        "FPdim_exact": "86.4136999793346",
+        "I_NU": 0.8888888888888888,
+        "I_NU_exact": "8/9",
+        "Re_S_top_minus_ln_D": -0.6103992818183784,
+        "ST3_err": 2.332081405655459e-16,
+        "S_matrix_0_row_signs": [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "S_sym_err": 0.0,
+        "S_unitarity_err": 1.1102230246251565e-16,
+        "T_unitarity_err": 1.1102230246251565e-16,
+        "all_positive_S_rows": [
+          "(2,2)"
+        ],
+        "chiral_central_charge_mod8": 0.0,
+        "fp_dimensions": [
+          1.0,
+          2.246979603717467,
+          1.8019377358048383,
+          2.246979603717467,
+          5.048917339522306,
+          4.048917339522306,
+          1.8019377358048383,
+          4.048917339522306,
+          3.246979603717467
+        ],
+        "is_nonunitary_mtc": true,
+        "labels": [
+          "(0,0)",
+          "(0,1)",
+          "(0,2)",
+          "(1,0)",
+          "(1,1)",
+          "(1,2)",
+          "(2,0)",
+          "(2,1)",
+          "(2,2)"
+        ],
+        "min_quantum_dim": -0.8019377358048383,
+        "minus_ln_sqrt_FPdim": -2.229573113907804,
+        "name": "doubled_su2_5_int_g3",
+        "quantum_dimensions": [
+          1.0,
+          -0.8019377358048383,
+          0.4450418679126288,
+          -0.8019377358048383,
+          0.6431041321077906,
+          -0.35689586789220945,
+          0.4450418679126288,
+          -0.35689586789220945,
+          0.19806226419516174
+        ],
+        "quantum_dimensions_exact": [
+          "1",
+          "-sin(2*pi/7)/cos(pi/14)",
+          "2*sin(pi/14)",
+          "-sin(2*pi/7)/cos(pi/14)",
+          "sin(2*pi/7)**2/cos(pi/14)**2",
+          "-2*sin(pi/14)*sin(2*pi/7)/cos(pi/14)",
+          "2*sin(pi/14)",
+          "-2*sin(pi/14)*sin(2*pi/7)/cos(pi/14)",
+          "4*sin(pi/14)**2"
+        ],
+        "rank_gsd_torus": 9,
+        "rho_FP": 0.03922866049811405,
+        "rho_FP_exact": "0.039228660498114",
+        "sigma_vac": 1,
+        "unique_verlinde_vacuum": "(0,0)",
+        "valid_verlinde_vacua": [
+          "(0,0)"
+        ],
+        "verlinde_all_candidates": {
+          "(0,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": true,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": 0,
+            "valid_verlinde_vacuum": true
+          },
+          "(0,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(0,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(1,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,0)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,1)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          },
+          "(2,2)": {
+            "acts_as_unit": true,
+            "all_integer": true,
+            "all_nonnegative": false,
+            "max_nonint_error": 0.0,
+            "min_integer_entry": -1,
+            "valid_verlinde_vacuum": false
+          }
+        }
+      }
+    }
+  ],
+  "theorem": "T1",
+  "title": "Exact Q(sqrt(5)) Galois duality, gauge-invariant F-symbol non-unitarity, Verlinde-vacuum uniqueness, and basis-independent modular invariants"
+}
